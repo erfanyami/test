@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پروپوزال همکاری استراتژیک رشد و فروش | یکتانت × مدای (Modai)</title>
+
+  <!-- Vazirmatn Persian Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            vazir: ['Vazirmatn', 'sans-serif'],
+          },
+          colors: {
+            yk: {
+              yellow: '#FFC800',
+              gold: '#FFD633',
+              dark: '#0A0A0F',
+              card: '#12131C',
+              border: 'rgba(255,255,255,0.08)',
+            },
+            modai: {
+              coral: '#FF3B6B',
+              violet: '#7C3AED',
+              emerald: '#10B981',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+      background-color: #08080D;
+      color: #F4F4F8;
+      overflow-x: hidden;
+    }
+
+    /* Animated Mesh Gradient Background */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 200, 0, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(255, 59, 107, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 50% 80%, rgba(124, 58, 237, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #07070B 0%, #0D0E17 50%, #08080D 100%);
+    }
+
+    /* Subtle grid overlay */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      pointer-events: none;
+    }
+
+    /* Glassmorphism Cards */
+    .glass {
+      background: linear-gradient(145deg, rgba(22, 23, 36, 0.78), rgba(13, 14, 22, 0.86));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 200, 0, 0.38);
+      box-shadow: 0 24px 60px rgba(255, 200, 0, 0.08), 0 0 0 1px rgba(255, 200, 0, 0.12);
+    }
+
+    /* Gradient Text */
+    .text-gradient-brand {
+      background: linear-gradient(95deg, #FFC800 0%, #FF3B6B 52%, #A855F7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-gradient-gold {
+      background: linear-gradient(90deg, #FFE066, #FFC800, #FF9900);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Floating Orbs */
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-20px) scale(1.06); }
+    }
+
+    .orb-float-1 { animation: floatOrb 8s ease-in-out infinite; }
+    .orb-float-2 { animation: floatOrb 11s ease-in-out infinite reverse; }
+    .orb-float-3 { animation: floatOrb 9s ease-in-out infinite 2s; }
+
+    /* Pulse ring */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 200, 0, 0.35); }
+      50% { box-shadow: 0 0 0 14px rgba(255, 200, 0, 0); }
+    }
+    .pulse-gold { animation: pulseGlow 2.8s infinite; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sidebar active link */
+    .nav-link {
+      position: relative;
+      transition: all 0.25s ease;
+    }
+    .nav-link.active {
+      background: linear-gradient(90deg, rgba(255, 200, 0, 0.16), rgba(255, 59, 107, 0.08));
+      color: #FFC800;
+      border-color: rgba(255, 200, 0, 0.35);
+    }
+    .nav-link.active::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #FFC800, #FF3B6B);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0A0A0F; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #FFC800, #FF3B6B);
+      border-radius: 99px;
+    }
+
+    /* Range Slider Styling */
+    input[type='range'] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+    input[type='range']::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFC800, #FF3B6B);
+      border: 2px solid #0A0A0F;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 200, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+    input[type='range']::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* Phone mockup sheen */
+    .phone-frame {
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 0 0 2px rgba(255, 255, 255, 0.05);
+    }
+
+    /* Print Styles */
+    @media print {
+      #sidebar, #mobile-header, #mobile-overlay, .no-print { display: none !important; }
+      main { margin-right: 0 !important; padding: 0 !important; }
+      body { background: #08080D !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="font-vazir antialiased selection:bg-yk-yellow selection:text-black">
+
+  <!-- Animated Ambient Background -->
+  <div class="mesh-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Floating Ambient Orbs -->
+  <div class="fixed top-20 left-16 w-72 h-72 rounded-full bg-modai-coral/15 blur-[110px] pointer-events-none orb-float-1"></div>
+  <div class="fixed bottom-16 right-1/3 w-96 h-96 rounded-full bg-yk-yellow/10 blur-[120px] pointer-events-none orb-float-2"></div>
+  <div class="fixed top-1/2 left-1/4 w-80 h-80 rounded-full bg-modai-violet/15 blur-[120px] pointer-events-none orb-float-3"></div>
+
+  <!-- Mobile Top Header -->
+  <header id="mobile-header" class="lg:hidden fixed top-0 inset-x-0 z-40 glass border-b border-white/10 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <!-- Compact Yektanet Icon -->
+      <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="32,4 52,12 60,32 52,52 32,60 12,52 4,32 12,12" stroke="#FFC800" stroke-width="3.5" fill="#12131C"/>
+        <polygon points="32,12 46,18 52,32 46,46 32,52 18,46 12,32 18,18" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" fill="none"/>
+        <text x="32" y="40" text-anchor="middle" fill="#FFC800" font-size="24" font-weight="900" font-family="Vazirmatn">1</text>
+      </svg>
+      <span class="text-white/40 text-xs font-bold">×</span>
+      <span class="font-black text-base tracking-wide text-white">Modai</span>
+    </div>
+    <button id="menu-toggle" class="p-2 rounded-xl bg-white/10 border border-white/15 text-white hover:bg-yk-yellow hover:text-black transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-overlay" class="lg:hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden"></div>
+
+  <!-- Persistent Right Sidebar (RTL) -->
+  <aside id="sidebar" class="fixed top-0 right-0 h-screen w-72 z-50 glass border-l border-white/10 flex flex-col justify-between p-5 transition-transform duration-300 translate-x-full lg:translate-x-0 overflow-y-auto">
+    <div>
+      <!-- Brand Collaboration Header -->
+      <div class="rounded-2xl p-4 mb-5 bg-gradient-to-br from-white/[0.06] to-white/[0.01] border border-white/10">
+        <div class="flex items-center justify-between gap-2">
+          <!-- Yektanet Custom SVG Logo -->
+          <div class="flex items-center gap-2">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="32,3 53,11 61,32 53,53 32,61 11,53 3,32 11,11" fill="#FFC800"/>
+              <polygon points="32,9 48,16 55,32 48,48 32,55 16,48 9,32 16,16" fill="#0D0E17" stroke="#FFC800" stroke-width="2"/>
+              <path d="M32 9L48 48M32 9L16 48M9 32H55" stroke="rgba(255,200,0,0.22)" stroke-width="1"/>
+              <text x="32" y="40" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900" font-family="Vazirmatn">1</text>
+            </svg>
+            <div class="leading-tight">
+              <div class="text-sm font-black text-yk-yellow tracking-tight">یکتانت</div>
+              <div class="text-[10px] text-white/50 font-medium">Yektanet</div>
+            </div>
+          </div>
+
+          <!-- X Connector -->
+          <div class="w-6 h-6 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[11px] font-black text-modai-coral">
+            ×
+          </div>
+
+          <!-- Modai Custom SVG Logo -->
+          <div class="flex items-center gap-2">
+            <div class="leading-tight text-left">
+              <div class="text-sm font-black text-white tracking-tight">Modai</div>
+              <div class="text-[10px] text-modai-coral font-bold">مدای</div>
+            </div>
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#modaiGrad)"/>
+              <path d="M32 18C32 16.3431 33.3431 15 35 15C36.6569 15 38 16.3431 38 18C38 19.6569 36.6569 21 35 21H32V26L17 38C15.8 39 16.5 41 18 41H46C47.5 41 48.2 39 47 38L32 26" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- AI Sparkle -->
+              <path d="M46 16L47.5 19.5L51 21L47.5 22.5L46 26L44.5 22.5L41 21L44.5 19.5L46 16Z" fill="#FFC800"/>
+              <defs>
+                <linearGradient id="modaiGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF3B6B"/>
+                  <stop offset="1" stop-color="#7C3AED"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-white/10 text-[11px] text-white/60 flex items-center justify-between">
+          <span>پروپوزال اختصاصی رشد</span>
+          <span class="px-2 py-0.5 rounded-full bg-modai-emerald/15 text-modai-emerald font-bold text-[10px]">۱۴۰۵</span>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="space-y-1 text-[13px] font-medium" id="sidebar-nav">
+        <a href="#hero" class="nav-link active flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-white/75 hover:text-white hover:bg-white/5">
+          <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs">۰۱</span>
+          معرفی فرصت
+        </a>
+        <a href="#yektanet-scale" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-white/75 hover:text-white hover:bg-white/5">
+          <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs">۰۲</span>
+          قدرت شبکه یکتانت
+        </a>
+        <a href="#modai-analysis" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-white/75 hover:text-white hover:bg-white/5">
+          <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs">۰۳</span>
+          تحلیل مدای
+        </a>
+        <a href="#solutions" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-white/75 hover:text-white hover:bg-white/5">
+          <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs">۰۴</span>
+          استراتژی و خدمات یکتانت
+        </a>
+        <a href="#creative" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-white/75 hover:text-white hover:bg-white/5">
+          <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs">۰۵</span>
+          ایده‌های خلاقه
+        </a>
+        <a href="#tracking" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-white/75 hover:text-white hover:bg-white/5">
+          <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs">۰۶</span>
+          زیرساخت و ترکینگ
+        </a>
+        <a href="#models" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-white/75 hover:text-white hover:bg-white/5">
+          <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs">۰۷</span>
+          مدل همکاری و ماشین‌حساب
+        </a>
+        <a href="#roadmap" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-white/75 hover:text-white hover:bg-white/5">
+          <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs">۰۸</span>
+          نقشه راه ۳۰ روزه
+        </a>
+        <a href="#kpis" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-white/75 hover:text-white hover:bg-white/5">
+          <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs">۰۹</span>
+          شاخص‌های کلیدی (KPI)
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar Footer Actions -->
+    <div class="pt-5 mt-5 border-t border-white/10 space-y-2.5 no-print">
+      <button onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white flex items-center justify-center gap-2 transition">
+        <svg class="w-4 h-4 text-yk-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+        </svg>
+        چاپ / دانلود PDF
+      </button>
+      <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-gradient-to-l from-yk-yellow via-amber-400 to-yk-yellow text-black text-xs font-black flex items-center justify-center gap-2 shadow-lg shadow-yk-yellow/20 hover:scale-[1.02] transition">
+        شروع همکاری استراتژیک
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="lg:mr-72 pt-20 lg:pt-0">
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="hero" class="min-h-screen flex items-center px-5 sm:px-8 lg:px-14 py-12 lg:py-20 relative">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 xl:grid-cols-12 gap-10 items-center">
+        <!-- Hero Text -->
+        <div class="xl:col-span-7 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-yk-yellow/30 text-xs font-bold text-yk-yellow">
+            <span class="w-2 h-2 rounded-full bg-yk-yellow pulse-gold"></span>
+            پیشنهاد اختصاصی برای مدیران محترم مدای (modai.fashion)
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.28] tracking-tight text-white">
+            پروپوزال همکاری استراتژیک رشد و فروش:
+            <span class="block mt-2 text-gradient-brand">یکتانت × مدای</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl">
+            تبدیل بازدیدکنندگان علاقه‌مند به مد و پوشاک به <span class="text-white font-bold">خریداران واقعی و وفادار</span>؛
+            با تکیه بر بزرگ‌ترین اکوسیستم تبلیغات دیجیتال ایران و اجرای کمپین‌های داده‌محور با مدل مبتنی بر عملکرد
+            (<span class="text-yk-yellow font-semibold">Performance-Based</span>).
+          </p>
+
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <span class="px-3.5 py-1.5 rounded-xl bg-modai-coral/15 border border-modai-coral/35 text-modai-coral text-xs font-bold">Social Commerce</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-modai-violet/15 border border-modai-violet/35 text-purple-300 text-xs font-bold">Virtual Try-On</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-yk-yellow/15 border border-yk-yellow/35 text-yk-yellow text-xs font-bold">AI Video</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-modai-emerald/15 border border-modai-emerald/35 text-modai-emerald text-xs font-bold">Performance Marketing</span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-4">
+            <a href="#models" class="px-7 py-4 rounded-2xl bg-gradient-to-l from-yk-yellow to-amber-400 text-black font-black text-sm shadow-xl shadow-yk-yellow/25 hover:scale-[1.03] transition flex items-center gap-2">
+              محاسبه سودآوری واقعی (ROI)
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </a>
+            <a href="#solutions" class="px-7 py-4 rounded-2xl glass text-white font-bold text-sm hover:border-modai-coral/50 transition flex items-center gap-2">
+              مشاهده راهکارهای یکتانت
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Collage -->
+        <div class="xl:col-span-5 relative reveal">
+          <div class="relative mx-auto max-w-md">
+            <!-- Main Fashion Photo Card -->
+            <div class="rounded-[32px] overflow-hidden glass border border-white/15 p-2.5 shadow-2xl">
+              <div class="relative rounded-[24px] overflow-hidden aspect-[4/5] bg-gradient-to-br from-modai-coral/30 via-modai-violet/30 to-yk-dark">
+                <img
+                  src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85"
+                  alt="Modai AI Fashion Virtual Try-On"
+                  class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-700"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] via-[#0A0A0F]/20 to-transparent"></div>
+
+                <!-- AI Virtual Try-On Scanner Overlay -->
+                <div class="absolute top-4 right-4 left-4 flex items-center justify-between">
+                  <span class="px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] font-bold text-white flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-modai-emerald animate-ping"></span>
+                    AI Virtual Try-On فعال
+                  </span>
+                  <span class="px-3 py-1.5 rounded-full bg-yk-yellow text-black text-[11px] font-black">
+                    +۳۰۰ فروشگاه
+                  </span>
+                </div>
+
+                <!-- Bottom Info Overlay -->
+                <div class="absolute bottom-4 right-4 left-4 glass rounded-2xl p-4 border border-white/15">
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs text-yk-yellow font-bold">هدف نهایی همکاری</div>
+                      <div class="text-sm font-black text-white mt-0.5">رشد فروش قابل‌اندازه‌گیری بر مبنای سود واقعی</div>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-modai-coral to-modai-violet flex items-center justify-center shrink-0">
+                      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Metric Pill Top-Left -->
+            <div class="hidden sm:flex absolute -top-5 -left-6 glass rounded-2xl px-4 py-3 border border-modai-emerald/35 items-center gap-3 orb-float-1">
+              <div class="w-9 h-9 rounded-xl bg-modai-emerald/20 text-modai-emerald flex items-center justify-center font-black text-sm">↗</div>
+              <div>
+                <div class="text-[10px] text-white/60">پایش کامل</div>
+                <div class="text-xs font-black text-white">ROAS واقعی بر اساس سهم درآمد</div>
+              </div>
+            </div>
+
+            <!-- Floating Metric Pill Bottom-Right -->
+            <div class="hidden sm:flex absolute -bottom-5 -right-6 glass rounded-2xl px-4 py-3 border border-yk-yellow/35 items-center gap-3 orb-float-2">
+              <div class="w-9 h-9 rounded-xl bg-yk-yellow/20 text-yk-yellow flex items-center justify-center font-black text-sm">۱</div>
+              <div>
+                <div class="text-[10px] text-white/60">شبکه یکتانت</div>
+                <div class="text-xs font-black text-white">۶۰ میلیون کاربر قابل هدف‌گیری</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. YEKTANET SCALE ==================== -->
+    <section id="yektanet-scale" class="px-5 sm:px-8 lg:px-14 py-20 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <span class="text-xs font-extrabold tracking-widest text-yk-yellow uppercase">Yektanet Ecosystem Scale</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
+              قدرت بزرگ‌ترین <span class="text-gradient-gold">اکوسیستم تبلیغات دیجیتال</span> ایران
+            </h2>
+          </div>
+          <p class="text-sm text-white/65 max-w-md">
+            یکتانت با در اختیار داشتن بیش از ۸۰٪ سهم بازار تبلیغات در فضای وب و پوشش کامل زنجیره دیجیتال، دسترسی مستقیم مدای به خریداران پوشاک را تضمین می‌کند.
+          </p>
+        </div>
+
+        <!-- Animated Stat Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="text-3xl sm:text-4xl font-black text-yk-yellow mb-2" data-counter="110" data-suffix=" میلیون">۰</div>
+            <div class="text-sm font-bold text-white">دیوایس متصل به تبلیغات یکتانت</div>
+            <div class="text-xs text-white/50 mt-1">پوشش گسترده موبایل و دسکتاپ</div>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="text-3xl sm:text-4xl font-black text-modai-coral mb-2" data-counter="60" data-suffix=" میلیون">۰</div>
+            <div class="text-sm font-bold text-white">کاربر قابل هدف‌گیری</div>
+            <div class="text-xs text-white/50 mt-1">دسته‌بندی‌شده بر اساس علاقه و رفتار</div>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="text-3xl sm:text-4xl font-black text-purple-400 mb-2" data-counter="60" data-suffix=" میلیارد">۰</div>
+            <div class="text-sm font-bold text-white">نمایش تبلیغ در ماه</div>
+            <div class="text-xs text-white/50 mt-1">ظرفیت عظیم برای مقیاس‌پذیری (Scaling)</div>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="text-3xl sm:text-4xl font-black text-modai-emerald mb-2" data-counter="10" data-suffix=" هزار+">۰</div>
+            <div class="text-sm font-bold text-white">رسانه معتبر ایرانی</div>
+            <div class="text-xs text-white/50 mt-1">بیش از ۲,۳۰۰ سایت همسان و بنری</div>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="text-3xl sm:text-4xl font-black text-sky-400 mb-2" data-counter="100" data-suffix=" هزار+">۰</div>
+            <div class="text-sm font-bold text-white">کسب‌وکار همراه</div>
+            <div class="text-xs text-white/50 mt-1">تجربه بیش از ۱ میلیون کمپین موفق</div>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 reveal border border-yk-yellow/25 bg-gradient-to-br from-yk-yellow/10 to-transparent">
+            <div class="text-3xl sm:text-4xl font-black text-yk-yellow mb-2" data-counter="80" data-prefix="+" data-suffix="٪">۰</div>
+            <div class="text-sm font-bold text-white">سهم بازار در فضای وب</div>
+            <div class="text-xs text-white/60 mt-1">بزرگ‌ترین بازیگر تبلیغات دیجیتال ایران</div>
+          </div>
+        </div>
+
+        <!-- Sub-brands Badge Bar -->
+        <div class="mt-8 glass rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 reveal">
+          <span class="text-xs font-bold text-white/60">بازوهای تخصصی یکتانت در خدمت مدای:</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-cyan-300">نجوا (Najva)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-pink-300">جریان (Jaryan)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-rose-300">تریبون (Triboon)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-blue-300">فرست‌ادز (FirstAds)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-emerald-300">پژوا (Pezhva)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-amber-300">آی‌رسانه (iRasane)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MODAI ANALYSIS ==================== -->
+    <section id="modai-analysis" class="px-5 sm:px-8 lg:px-14 py-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 reveal">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-extrabold tracking-widest text-modai-coral uppercase">Business Model & Competitive Edge</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
+              تحلیل کسب‌وکار و <span class="text-gradient-brand">مزیت‌های رقابتی مدای</span>
+            </h2>
+            <p class="text-sm sm:text-base text-white/75 leading-relaxed mt-4">
+              مدای یک پلتفرم <strong class="text-white">Social Commerce</strong> پیشرو در حوزه پوشاک است که با حدود
+              <strong class="text-yk-yellow">۳۰۰ فروشگاه آنلاین فعال</strong> همکاری می‌کند. مدل درآمدی مدای بر پایه دریافت
+              <strong class="text-modai-emerald">سهم از فروش فروشگاه‌ها (Revenue Share)</strong> استوار است.
+              تمرکز فعلی پلتفرم صرفاً بر دسته پوشاک با سهم بیشتر خریداران خانم بوده و هدف اصلی این همکاری،
+              <strong class="text-white">جذب خریدار واقعی و افزایش فروش</strong> (نه جذب فروشگاه جدید) است.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl overflow-hidden glass p-2 border border-white/10">
+              <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-gradient-to-br from-modai-violet/30 to-modai-coral/30">
+                <img
+                  src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85"
+                  alt="Online Fashion Shopping"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-5">
+                  <div class="flex items-center justify-between w-full">
+                    <div>
+                      <div class="text-xs text-yk-yellow font-bold">دسته محصول فعلی</div>
+                      <div class="text-lg font-black text-white">پوشاک و استایل (سهم غالب: بانوان)</div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-modai-coral text-white text-xs font-black">۳۰۰ فروشگاه</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Product Superpowers -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-modai-coral/20 border border-modai-coral/30 flex items-center justify-center text-2xl mb-4">🎬</div>
+            <h3 class="text-lg font-black text-white mb-2">ویدئوهای AI معرفی محصول</h3>
+            <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+              تولید ویدئوهای معرفی محصول با هوش مصنوعی که اعتماد خریدار را نسبت به عکس ثابت چندین برابر کرده و نرخ تبدیل (CVR) را بالا می‌برد.
+            </p>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-modai-violet/20 border border-modai-violet/30 flex items-center justify-center text-2xl mb-4">👗</div>
+            <h3 class="text-lg font-black text-white mb-2">پرو مجازی لباس (Virtual Try-On)</h3>
+            <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+              یکی از قوی‌ترین قلاب‌های تبلیغاتی (Hook) در ایران؛ کاربر پیش از پرداخت، تن‌خور لباس را روی بدن خود تجربه می‌کند.
+            </p>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-yk-yellow/20 border border-yk-yellow/30 flex items-center justify-center text-2xl mb-4">⭐</div>
+            <h3 class="text-lg font-black text-white mb-2">امتیازدهی شفاف به فروشگاه‌ها</h3>
+            <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+              رتبه‌بندی دقیق فروشندگان بر اساس سرعت ارسال و کیفیت عملکرد؛ از بین برنده تردید کاربر هنگام خرید از فروشگاه‌های ناشناس.
+            </p>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-modai-emerald/20 border border-modai-emerald/30 flex items-center justify-center text-2xl mb-4">💬</div>
+            <h3 class="text-lg font-black text-white mb-2">نظرات واقعی و غیرقابل حذف</h3>
+            <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+              فروشنده هیچ امکانی برای حذف نظرات خریداران ندارد؛ این شفافیت، Social Proof قدرتمندی برای کمپین‌های ریتارگتینگ می‌سازد.
+            </p>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-2xl mb-4">🔎</div>
+            <h3 class="text-lg font-black text-white mb-2">پیشنهاد محصولات مشابه</h3>
+            <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+              نگه داشتن کاربر داخل اکوسیستم مدای در صورت ناموجود بودن سایز یا پسند نشدن قیمت، و کاهش نرخ پرش (Bounce Rate).
+            </p>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl mb-4">🛍️</div>
+            <h3 class="text-lg font-black text-white mb-2">محصولات مکمل و ست‌های پوشاک</h3>
+            <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+              افزایش خرید چندمحصولی و رشد مستقیم میانگین مبلغ سبد خرید (AOV) که سودآوری تبلیغات کلیکی و پرفورمنس را دوچندان می‌کند.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. YEKTANET SOLUTIONS (TABS) ==================== -->
+    <section id="solutions" class="px-5 sm:px-8 lg:px-14 py-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+          <span class="text-xs font-extrabold tracking-widest text-yk-yellow uppercase">Yektanet Growth Architecture</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
+            استراتژی جامع و <span class="text-gradient-gold">راهکارهای تبلیغاتی یکتانت</span>
+          </h2>
+          <p class="text-sm text-white/65 mt-3">
+            معماری چهارگانه برای جذب خریدار جدید، تبدیل با حداکثر بهره‌وری، بازگرداندن کاربران رهاشده و افزایش ارزش سبد خرید.
+          </p>
+        </div>
+
+        <!-- Interactive Tabs -->
+        <div class="flex flex-wrap justify-center gap-2.5 mb-8 reveal" id="solution-tabs">
+          <button data-tab="ua" class="tab-btn active px-5 py-3 rounded-2xl text-xs sm:text-sm font-black transition bg-yk-yellow text-black shadow-lg shadow-yk-yellow/20">
+            الف) جذب کاربر (UA)
+          </button>
+          <button data-tab="perf" class="tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition glass text-white/80 hover:text-white">
+            ب) کمپین پرفورمنس
+          </button>
+          <button data-tab="retarg" class="tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition glass text-white/80 hover:text-white">
+            ج) ریتارگتینگ و نجوا
+          </button>
+          <button data-tab="aov" class="tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition glass text-white/80 hover:text-white">
+            د) افزایش ارزش سفارش (AOV)
+          </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="glass rounded-[32px] p-6 sm:p-10 reveal">
+          <!-- Panel 1: User Acquisition -->
+          <div id="tab-ua" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <h3 class="text-xl sm:text-2xl font-black text-yk-yellow">جذب کاربران جدید علاقه‌مند به مد، پوشاک و استایل</h3>
+              <p class="text-sm text-white/75 leading-relaxed">
+                هدف‌گیری دقیق خانم‌ها و آقایان در کمپین‌های تفکیک‌شده بر اساس کلیدواژه، موضوع و رفتار آنلاین در پرمخاطب‌ترین رسانه‌ها و اپلیکیشن‌های ایران:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-white">تبلیغات همسان و بنری</div>
+                  <div class="text-xs text-yk-yellow font-bold mt-1">+۱ میلیارد نمایش روزانه | +۲,۳۰۰ وب‌سایت</div>
+                  <p class="text-xs text-white/60 mt-1.5">نمایش طبیعی محصولات و دسته‌بندی‌های پرفروش در رسانه‌های سطح +A.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-white">تبلیغات ویدئویی + Shoppable Video</div>
+                  <div class="text-xs text-modai-coral font-bold mt-1">پیش‌نمایشی ۵M | میان‌نمایشی ۵M | همسان ۳۰M</div>
+                  <p class="text-xs text-white/60 mt-1.5">نمایش ویدئوهای AI لباس همراه با لینک خرید مستقیم زیر ویدئو.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-white">تبلیغات درون‌اپلیکیشنی (دیوار و روبیکا)</div>
+                  <div class="text-xs text-purple-300 font-bold mt-1">+۷,۰۰۰ اپلیکیشن | ۴۴M کاربر دیوار | ۵۰M روبیکا</div>
+                  <p class="text-xs text-white/60 mt-1.5">۱۰۰ میلیون بازدید روزانه دیوار و ۲۵۰ میلیون بازدید پین پیام‌رسان روبیکا.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-white">پوش نوتیفیکیشن تحت وب</div>
+                  <div class="text-xs text-modai-emerald font-bold mt-1">+۱۰۰ میلیون ارسال روزانه | +۲۵M کاربر متمایز</div>
+                  <p class="text-xs text-white/60 mt-1.5">تفکیک جغرافیایی دقیق برای اطلاع‌رسانی سریع حراج‌ها و کالکشن‌های جدید.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl overflow-hidden border border-white/15 relative aspect-[4/3] bg-black/40">
+                <img
+                  src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=85"
+                  alt="Fashion User Acquisition"
+                  class="w-full h-full object-cover opacity-85"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-5 flex flex-col justify-end">
+                  <div class="text-xs text-yk-yellow font-bold">هدف‌گیری هوشمند سه‌بعدی</div>
+                  <div class="text-base font-black text-white mt-1">کلیدواژه‌ای • موضوعی • رفتارمحور</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Performance Campaign -->
+          <div id="tab-perf" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <h3 class="text-xl sm:text-2xl font-black text-modai-emerald">کمپین پرفورمنس و ویترین پویای محصول</h3>
+              <p class="text-sm text-white/75 leading-relaxed">
+                به‌جای هزینه روی ترافیک عمومی، الگوریتم‌های یکتانت روی <strong class="text-white">خرید واقعی و سودآوری مدای</strong> بهینه‌سازی می‌شوند:
+              </p>
+              <ul class="space-y-3 text-sm text-white/80">
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <span class="text-modai-emerald font-black mt-0.5">✓</span>
+                  <div><strong class="text-white">کمپین محصول و ویترین یکتانت:</strong> استخراج خودکار عکس، قیمت و تخفیف از فید محصولات مدای بدون نیاز به طراحی دستی.</div>
+                </li>
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <span class="text-modai-emerald font-black mt-0.5">✓</span>
+                  <div><strong class="text-white">بهینه‌سازی بر اساس CPA واقعی:</strong> شناسایی جایگاه‌ها و دسته‌بندی‌هایی که خریدار با کمترین هزینه جذب تولید می‌کنند.</div>
+                </li>
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <span class="text-modai-emerald font-black mt-0.5">✓</span>
+                  <div><strong class="text-white">اسکیل هوشمند کمپین‌های برنده:</strong> تزریق بودجه بیشتر به ترکیبی از پیام و محصول که بالاترین ROAS را بر مبنای سهم درآمد مدای دارند.</div>
+                </li>
+              </ul>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl p-6 bg-gradient-to-br from-modai-emerald/15 to-transparent border border-modai-emerald/30 space-y-4">
+                <div class="text-sm font-black text-modai-emerald">ساختار کمپین محصول اتوماتیک</div>
+                <div class="space-y-3">
+                  <div class="p-3.5 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+                    <span class="text-xs font-bold text-white">همه محصولات پرفروش</span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-modai-emerald/20 text-modai-emerald font-bold">پویا</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+                    <span class="text-xs font-bold text-white">گروه محصول منتخب (مانتو/شومیز/کفش)</span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-yk-yellow/20 text-yk-yellow font-bold">هدفمند</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+                    <span class="text-xs font-bold text-white">محصولات تخفیف‌دار ویژه</span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-modai-coral/20 text-modai-coral font-bold">CVR بالا</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Retargeting & Najva -->
+          <div id="tab-retarg" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <h3 class="text-xl sm:text-2xl font-black text-modai-coral">ریتارگتینگ پویا و ریتنشن مارکتینگ با نجوا</h3>
+              <p class="text-sm text-white/75 leading-relaxed">
+                بیش از ۹۵٪ کاربران در بازدید اول خرید نمی‌کنند. ترکیب <strong class="text-white">ریتارگتینگ محصول یکتانت</strong> با بازوی ریتنشن <strong class="text-cyan-300">نجوا (Najva)</strong> این کاربران را به خریدار تبدیل می‌کند:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-white">ریتارگتینگ محصول دیده‌شده</div>
+                  <p class="text-xs text-white/60 mt-1">نمایش دقیق همان لباس یا محصولات مشابه/مکمل به بازدیدکنندگان قبلی در سطح وب.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-white">بازگرداندن سبد خرید رهاشده</div>
+                  <p class="text-xs text-white/60 mt-1">یادآوری هوشمند با پیامک، ایمیل و پوش ریکامندر به کاربرانی که تا مرحله پرداخت رفته‌اند.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-cyan-300">پیامک بازگشتی نجوا</div>
+                  <p class="text-xs text-white/60 mt-1">باز شدن بیش از <strong class="text-white">۹۰٪ پیامک‌ها در ۳ دقیقه اول</strong> با لینک کوتاه و UTM دقیق.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-purple-300">هدف‌گیری خرید مجدد (LTV)</div>
+                  <p class="text-xs text-white/60 mt-1">ارسال پیشنهادات فصلی و ست‌های مکمل به خریداران قبلی برای افزایش نرخ بازگشت.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl p-6 bg-gradient-to-br from-modai-coral/15 to-cyan-500/10 border border-modai-coral/30 space-y-4">
+                <div class="text-xs font-bold text-white/60">آمار کلیدی نجوا (بازوی ریتنشن یکتانت)</div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                    <div class="text-2xl font-black text-cyan-300">۷۸B</div>
+                    <div class="text-[11px] text-white/60 mt-1">ارسال موفق پوش</div>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                    <div class="text-2xl font-black text-modai-coral">+۹۰٪</div>
+                    <div class="text-[11px] text-white/60 mt-1">نرخ باز شدن SMS در ۳ دقیقه</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: AOV Expansion -->
+          <div id="tab-aov" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <h3 class="text-xl sm:text-2xl font-black text-purple-400">افزایش ارزش هر سفارش (AOV Expansion)</h3>
+              <p class="text-sm text-white/75 leading-relaxed">
+                در مدل Revenue Share، هرچه میانگین مبلغ سفارش (AOV) بالاتر برود، سود واقعی مدای از هر کلیک تبلیغاتی به شکل تصاعدی افزایش می‌یابد:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-white">تبلیغ ست‌های آماده پوشاک</div>
+                  <p class="text-xs text-white/60 mt-1">معرفی اوت‌فیت کامل (مثلاً مانتو + شلوار + کیف) به‌جای تک‌محصول.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-white">پیشنهاد محصولات مکمل</div>
+                  <p class="text-xs text-white/60 mt-1">ریتارگتینگ خریداران با اکسسوری و پوشاک مکمل همان استایل.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-white">کمپین‌های خرید چندمحصولی</div>
+                  <p class="text-xs text-white/60 mt-1">ایجاد مشوق ارسال رایگان یا تخفیف پلکانی روی خرید ۲ آیتم یا بیشتر.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                  <div class="text-sm font-black text-white">محصولات جایگزین هم‌رده</div>
+                  <p class="text-xs text-white/60 mt-1">هدایت کاربر به مدل‌های مشابه با امتیاز فروشگاه بالاتر و موجودی کامل.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl overflow-hidden border border-purple-400/30 relative aspect-[4/3] bg-black/40">
+                <img
+                  src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85"
+                  alt="Complete Fashion Outfit Set"
+                  class="w-full h-full object-cover opacity-85"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-5 flex flex-col justify-end">
+                  <div class="text-xs text-purple-300 font-bold">استراتژی Cross-Sell & Upsell</div>
+                  <div class="text-base font-black text-white mt-1">افزایش درآمد واقعی مدای از هر خریدار</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CREATIVE STRATEGY ==================== -->
+    <section id="creative" class="px-5 sm:px-8 lg:px-14 py-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <span class="text-xs font-extrabold tracking-widest text-modai-coral uppercase">Creative Strategy & Ad Previewer</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
+              ایده‌های خلاقه و <span class="text-gradient-brand">پیش‌نمایش تعاملی تبلیغات</span>
+            </h2>
+          </div>
+          <p class="text-sm text-white/65 max-w-md">
+            روی هر پیام تبلیغاتی کلیک کنید تا پیش‌نمایش آن را در قالب تبلیغ موبایلی مدای مشاهده کنید.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- 5 Slogan Buttons -->
+          <div class="lg:col-span-7 space-y-3 reveal" id="creative-list">
+            <button data-creative="0" class="creative-btn active w-full text-right p-4 sm:p-5 rounded-2xl glass border border-yk-yellow/50 bg-yk-yellow/10 transition flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold text-yk-yellow mb-1">زاویه ۱ • Virtual Try-On</div>
+                <div class="text-base sm:text-lg font-black text-white">«قبل از خرید، لباس رو پرو کن»</div>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-yk-yellow text-black flex items-center justify-center font-black shrink-0">👗</span>
+            </button>
+
+            <button data-creative="1" class="creative-btn w-full text-right p-4 sm:p-5 rounded-2xl glass border border-white/10 hover:border-modai-coral/40 transition flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold text-modai-coral mb-1">زاویه ۲ • ویدئوهای هوش مصنوعی</div>
+                <div class="text-base sm:text-lg font-black text-white">«فقط عکس لباس رو نبین، ویدئوش رو هم ببین»</div>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center font-black shrink-0">🎬</span>
+            </button>
+
+            <button data-creative="2" class="creative-btn w-full text-right p-4 sm:p-5 rounded-2xl glass border border-white/10 hover:border-purple-400/40 transition flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold text-purple-300 mb-1">زاویه ۳ • ست‌های پیشنهادی</div>
+                <div class="text-base sm:text-lg font-black text-white">«استایلت رو کامل کن»</div>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center font-black shrink-0">✨</span>
+            </button>
+
+            <button data-creative="3" class="creative-btn w-full text-right p-4 sm:p-5 rounded-2xl glass border border-white/10 hover:border-modai-emerald/40 transition flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold text-modai-emerald mb-1">زاویه ۴ • نظرات واقعی غیرقابل حذف</div>
+                <div class="text-base sm:text-lg font-black text-white">«تجربه واقعی خریداران رو بخون»</div>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center font-black shrink-0">💬</span>
+            </button>
+
+            <button data-creative="4" class="creative-btn w-full text-right p-4 sm:p-5 rounded-2xl glass border border-white/10 hover:border-sky-400/40 transition flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold text-sky-400 mb-1">زاویه ۵ • امتیاز فروشگاه‌ها</div>
+                <div class="text-base sm:text-lg font-black text-white">«فروشگاه‌ها رو مقایسه کن»</div>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center font-black shrink-0">⭐</span>
+            </button>
+          </div>
+
+          <!-- Interactive Mobile Mockup -->
+          <div class="lg:col-span-5 flex justify-center reveal">
+            <div class="w-[300px] sm:w-[320px] rounded-[42px] bg-[#0B0C12] p-3 phone-frame border border-white/15 relative">
+              <!-- Notch -->
+              <div class="w-28 h-6 bg-black rounded-full mx-auto mb-3 flex items-center justify-center">
+                <div class="w-10 h-1 rounded-full bg-white/20"></div>
+              </div>
+
+              <!-- Ad Screen -->
+              <div class="rounded-[30px] overflow-hidden bg-[#151622] border border-white/10">
+                <div class="relative aspect-[4/5] bg-gradient-to-br from-modai-coral/30 to-modai-violet/30 overflow-hidden">
+                  <img
+                    id="preview-img"
+                    src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=650&q=80"
+                    alt="Creative Preview"
+                    class="w-full h-full object-cover transition-all duration-500"
+                    onerror="this.style.display='none'"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#151622] via-transparent to-black/30"></div>
+                  <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-bold text-yk-yellow border border-yk-yellow/30" id="preview-badge">
+                    تبلیغ همسان / ویدئویی یکتانت
+                  </div>
+                </div>
+
+                <div class="p-4 space-y-3">
+                  <div class="text-[11px] font-bold text-modai-coral" id="preview-feature">Virtual Try-On</div>
+                  <h4 class="text-base font-black text-white leading-snug" id="preview-title">قبل از خرید، لباس رو پرو کن!</h4>
+                  <p class="text-[11px] text-white/65 leading-relaxed" id="preview-desc">
+                    با هوش مصنوعی مدای تن‌خور واقعی لباس رو روی بدن خودت ببین و با خیال راحت از بین ۳۰۰ فروشگاه معتبر سفارش بده.
+                  </p>
+                  <button class="w-full py-2.5 rounded-xl bg-gradient-to-l from-yk-yellow to-amber-400 text-black text-xs font-black">
+                    مشاهده و پرو مجازی در مدای
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. TRACKING & FUNNEL ==================== -->
+    <section id="tracking" class="px-5 sm:px-8 lg:px-14 py-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="text-xs font-extrabold tracking-widest text-modai-emerald uppercase">Data Infrastructure & Conversion Funnel</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
+            زیرساخت فنی و <span class="text-gradient-gold">مسیر تبدیل ۸ رویداده</span>
+          </h2>
+          <p class="text-sm text-white/65 mt-3">
+            پیش از آغاز کمپین، اتصال داده‌های مدای به سیستم تبلیغاتی یکتانت برقرار می‌شود تا بهینه‌سازی کمپین‌ها دقیقاً روی
+            <strong class="text-white">خرید واقعی و درآمد خالص</strong> انجام شود، نه صرفاً کلیک!
+          </p>
+        </div>
+
+        <!-- 8 Required Events Funnel Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 reveal">
+          <div class="glass rounded-2xl p-5 border-t-4 border-sky-400 relative">
+            <div class="text-[10px] text-white/40 font-bold mb-1">مرحله ۰۱</div>
+            <div class="text-sm font-black text-white font-mono">View Content</div>
+            <div class="text-xs text-white/60 mt-1">بازدید صفحه لباس</div>
+          </div>
+
+          <div class="glass rounded-2xl p-5 border-t-4 border-blue-500 relative">
+            <div class="text-[10px] text-white/40 font-bold mb-1">مرحله ۰۲</div>
+            <div class="text-sm font-black text-white font-mono">Video View</div>
+            <div class="text-xs text-white/60 mt-1">مشاهده ویدئو AI</div>
+          </div>
+
+          <div class="glass rounded-2xl p-5 border-t-4 border-purple-500 relative">
+            <div class="text-[10px] text-white/40 font-bold mb-1">مرحله ۰۳</div>
+            <div class="text-sm font-black text-white font-mono">Virtual Try-On</div>
+            <div class="text-xs text-white/60 mt-1">استفاده از پرو مجازی</div>
+          </div>
+
+          <div class="glass rounded-2xl p-5 border-t-4 border-fuchsia-500 relative">
+            <div class="text-[10px] text-white/40 font-bold mb-1">مرحله ۰۴</div>
+            <div class="text-sm font-black text-white font-mono">Add to Cart</div>
+            <div class="text-xs text-white/60 mt-1">افزودن به سبد خرید</div>
+          </div>
+
+          <div class="glass rounded-2xl p-5 border-t-4 border-modai-coral relative">
+            <div class="text-[10px] text-white/40 font-bold mb-1">مرحله ۰۵</div>
+            <div class="text-sm font-black text-white font-mono">Begin Checkout</div>
+            <div class="text-xs text-white/60 mt-1">شروع فرآیند پرداخت</div>
+          </div>
+
+          <div class="glass rounded-2xl p-5 border-t-4 border-amber-400 relative">
+            <div class="text-[10px] text-white/40 font-bold mb-1">مرحله ۰۶</div>
+            <div class="text-sm font-black text-white font-mono">Purchase</div>
+            <div class="text-xs text-white/60 mt-1">خرید نهایی موفق</div>
+          </div>
+
+          <div class="glass rounded-2xl p-5 border-t-4 border-yk-yellow relative">
+            <div class="text-[10px] text-white/40 font-bold mb-1">مرحله ۰۷</div>
+            <div class="text-sm font-black text-yk-yellow font-mono">Revenue</div>
+            <div class="text-xs text-white/60 mt-1">ثبت سهم درآمد واقعی</div>
+          </div>
+
+          <div class="glass rounded-2xl p-5 border-t-4 border-modai-emerald relative">
+            <div class="text-[10px] text-white/40 font-bold mb-1">مرحله ۰۸</div>
+            <div class="text-sm font-black text-modai-emerald font-mono">Repeat Purchase</div>
+            <div class="text-xs text-white/60 mt-1">خرید مجدد و وفاداری</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. COMMERCIAL MODELS & ROI CALCULATOR ==================== -->
+    <section id="models" class="px-5 sm:px-8 lg:px-14 py-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="text-xs font-extrabold tracking-widest text-yk-yellow uppercase">Commercial Models & Real Profitability</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
+            مدل‌های تجاری و <span class="text-gradient-brand">ماشین‌حساب سودآوری واقعی</span>
+          </h2>
+        </div>
+
+        <!-- 3 Partnership Models -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 reveal">
+          <div class="glass rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-white/50">مدل اول</span>
+              <h3 class="text-xl font-black text-white mt-1 mb-3">Performance-Based</h3>
+              <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+                پرداخت کاملاً مبتنی بر عملکرد و خرید واقعی ثبت‌شده؛ مناسب برای زمانی که زیرساخت ترکینگ و داده‌های پایه تثبیت شده باشند.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs font-bold text-modai-emerald">کمترین ریسک مالی برای مدای</div>
+          </div>
+
+          <div class="glass rounded-3xl p-6 flex flex-col justify-between border-2 border-yk-yellow/60 bg-gradient-to-b from-yk-yellow/10 to-transparent relative">
+            <div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-yk-yellow text-black text-[11px] font-black">
+              مدل پیشنهادی شروع
+            </div>
+            <div>
+              <span class="text-xs font-bold text-yk-yellow">مدل سوم</span>
+              <h3 class="text-xl font-black text-white mt-1 mb-3">Pilot Campaign (۳۰ روزه)</h3>
+              <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+                اجرای کمپین آزمایشی ۳۰ روزه برای کشف بهترین کانال‌ها، پیام‌های تبلیغاتی و CPA واقعی؛ با امکان توسعه مستقیم به مدل Performance یا Hybrid.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-yk-yellow/20 text-xs font-black text-yk-yellow">سریع‌ترین مسیر به اثبات ROI</div>
+          </div>
+
+          <div class="glass rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-white/50">مدل دوم</span>
+              <h3 class="text-xl font-black text-white mt-1 mb-3">Hybrid Model</h3>
+              <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+                ترکیب بودجه تبلیغاتی پایه (جهت پوشش رسانه و ریتارگتینگ) به‌همراه پاداش عملکردی مبتنی بر حجم فروش و رشد درآمد مدای.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs font-bold text-purple-300">متوازن برای اسکیل بلندمدت</div>
+          </div>
+        </div>
+
+        <!-- Interactive Commission-Based Profitability Calculator -->
+        <div class="glass rounded-[32px] p-6 sm:p-10 border border-yk-yellow/30 reveal">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-black text-white">ماشین‌حساب سودآوری واقعی (بر مبنای سهم درآمد مدای)</h3>
+              <p class="text-xs sm:text-sm text-white/65 mt-1">
+                اعداد را تغییر دهید تا ROAS واقعی را بر اساس <strong class="text-yk-yellow">کمیسیون خالص مدای</strong> ببینید، نه کل GMV.
+              </p>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-modai-coral/15 border border-modai-coral/35 text-xs text-rose-200 max-w-md leading-relaxed">
+              <strong>نکته کلیدی:</strong> از آنجا که درآمد مدای درصدی از فروش است، سودآوری کمپین باید فقط روی سهم درآمد واقعی مدای سنجیده شود.
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Sliders -->
+            <div class="lg:col-span-7 space-y-6">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-2">
+                  <span class="font-bold text-white">تعداد سفارش ماهانه هدف (Orders)</span>
+                  <span class="font-black text-yk-yellow" id="val-orders">۱,۵۰۰ سفارش</span>
+                </div>
+                <input id="inp-orders" type="range" min="200" max="10000" step="100" value="1500" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-2">
+                  <span class="font-bold text-white">میانگین مبلغ هر سفارش (AOV)</span>
+                  <span class="font-black text-yk-yellow" id="val-aov">۲,۵۰۰,۰۰۰ تومان</span>
+                </div>
+                <input id="inp-aov" type="range" min="800000" max="8000000" step="100000" value="2500000" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-2">
+                  <span class="font-bold text-white">سهم درآمد / کمیسیون مدای (٪)</span>
+                  <span class="font-black text-modai-coral" id="val-comm">۱۵٪</span>
+                </div>
+                <input id="inp-comm" type="range" min="5" max="35" step="1" value="15" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-2">
+                  <span class="font-bold text-white">هزینه جذب هر خریدار (Target CPA)</span>
+                  <span class="font-black text-purple-300" id="val-cpa">۱۸۰,۰۰۰ تومان</span>
+                </div>
+                <input id="inp-cpa" type="range" min="50000" max="600000" step="10000" value="180000" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Live Outputs -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl p-4 bg-white/[0.04] border border-white/10">
+                <div class="text-[11px] text-white/55">کل فروش فروشگاه‌ها (GMV)</div>
+                <div class="text-base sm:text-lg font-black text-white mt-1" id="out-gmv">۳.۷۵ میلیارد</div>
+                <div class="text-[10px] text-white/40 mt-0.5">تومان</div>
+              </div>
+
+              <div class="rounded-2xl p-4 bg-yk-yellow/10 border border-yk-yellow/35">
+                <div class="text-[11px] text-yk-yellow">درآمد واقعی مدای</div>
+                <div class="text-base sm:text-lg font-black text-yk-yellow mt-1" id="out-rev">۵۶۲.۵ میلیون</div>
+                <div class="text-[10px] text-white/50 mt-0.5">تومان (سهم خالص)</div>
+              </div>
+
+              <div class="rounded-2xl p-4 bg-white/[0.04] border border-white/10">
+                <div class="text-[11px] text-white/55">بودجه تبلیغاتی</div>
+                <div class="text-base sm:text-lg font-black text-purple-300 mt-1" id="out-spend">۲۷۰ میلیون</div>
+                <div class="text-[10px] text-white/40 mt-0.5">تومان</div>
+              </div>
+
+              <div class="rounded-2xl p-4 bg-modai-emerald/15 border border-modai-emerald/40">
+                <div class="text-[11px] text-modai-emerald">ROAS واقعی (روی درآمد مدای)</div>
+                <div class="text-xl sm:text-2xl font-black text-modai-emerald mt-1" id="out-roas">2.08x</div>
+                <div class="text-[10px] text-white/60 mt-0.5" id="out-status">سودآور</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. 30-DAY ROADMAP ==================== -->
+    <section id="roadmap" class="px-5 sm:px-8 lg:px-14 py-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="text-xs font-extrabold tracking-widest text-purple-400 uppercase">30-Day Execution Plan</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
+            نقشه راه اجرایی <span class="text-gradient-gold">۳۰ روزه</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+          <div class="glass glass-hover rounded-3xl p-6 border-t-4 border-sky-400">
+            <div class="text-xs font-black text-sky-400 mb-2">هفته اول</div>
+            <h3 class="text-lg font-black text-white mb-2">داده، ترکینگ و خلاقه</h3>
+            <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+              بررسی داده‌های فعلی، تعیین KPIهای دقیق، پیاده‌سازی ۸ رویداد ترکینگ و طراحی پیام‌های خلاقه تبلیغاتی.
+            </p>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 border-t-4 border-yk-yellow">
+            <div class="text-xs font-black text-yk-yellow mb-2">هفته دوم</div>
+            <h3 class="text-lg font-black text-white mb-2">شروع جذب و تست پیام</h3>
+            <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+              آغاز کمپین‌های جذب مخاطب (همسان، بنری، ویدئو، اپلیکیشن) و A/B تست ۵ پیام تبلیغاتی تفکیک‌شده خانم‌ها و آقایان.
+            </p>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 border-t-4 border-modai-coral">
+            <div class="text-xs font-black text-modai-coral mb-2">هفته سوم</div>
+            <h3 class="text-lg font-black text-white mb-2">ریتارگتینگ و بهینه‌سازی</h3>
+            <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+              تحلیل عمیق عملکرد، فعال‌سازی کمپین‌های Retargeting پویا و ریتنشن نجوا، و حذف جایگاه‌های کم‌بازده.
+            </p>
+          </div>
+
+          <div class="glass glass-hover rounded-3xl p-6 border-t-4 border-modai-emerald">
+            <div class="text-xs font-black text-modai-emerald mb-2">هفته چهارم</div>
+            <h3 class="text-lg font-black text-white mb-2">اسکیل و گزارش اقتصادی</h3>
+            <p class="text-xs sm:text-sm text-white/65 leading-relaxed">
+              توسعه کمپین‌های موفق (Scaling) و ارائه گزارش اقتصادی شفاف بر مبنای سهم درآمد واقعی مدای.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. KPIs & FOOTER ==================== -->
+    <section id="kpis" class="px-5 sm:px-8 lg:px-14 pt-16 pb-24">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+          <span class="text-xs font-extrabold tracking-widest text-modai-emerald uppercase">Key Performance Indicators</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
+            شاخص‌های کلیدی عملکرد <span class="text-gradient-brand">(KPI)</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-16 reveal">
+          <div class="glass rounded-2xl p-5 text-center">
+            <div class="text-lg font-black text-yk-yellow font-mono">CPA</div>
+            <div class="text-[11px] text-white/65 mt-1">هزینه جذب خریدار</div>
+          </div>
+          <div class="glass rounded-2xl p-5 text-center">
+            <div class="text-lg font-black text-modai-emerald font-mono">ROAS</div>
+            <div class="text-[11px] text-white/65 mt-1">بازگشت هزینه تبلیغات</div>
+          </div>
+          <div class="glass rounded-2xl p-5 text-center">
+            <div class="text-lg font-black text-modai-coral font-mono">CVR</div>
+            <div class="text-[11px] text-white/65 mt-1">نرخ تبدیل به خرید</div>
+          </div>
+          <div class="glass rounded-2xl p-5 text-center">
+            <div class="text-lg font-black text-purple-300 font-mono">AOV</div>
+            <div class="text-[11px] text-white/65 mt-1">میانگین مبلغ سفارش</div>
+          </div>
+          <div class="glass rounded-2xl p-5 text-center">
+            <div class="text-lg font-black text-sky-400 font-mono">CAC</div>
+            <div class="text-[11px] text-white/65 mt-1">هزینه جذب مشتری جدید</div>
+          </div>
+          <div class="glass rounded-2xl p-5 text-center">
+            <div class="text-lg font-black text-amber-300 font-mono">RPR</div>
+            <div class="text-[11px] text-white/65 mt-1">نرخ خرید مجدد</div>
+          </div>
+        </div>
+
+        <!-- Contact Footer matching Yektanet PDF -->
+        <footer id="contact" class="glass rounded-[32px] p-8 sm:p-12 border border-yk-yellow/25 text-center relative overflow-hidden reveal">
+          <div class="max-w-2xl mx-auto space-y-5 relative z-10">
+            <h3 class="text-2xl sm:text-3xl font-black text-white">
+              آماده تبدیل یکتانت به <span class="text-yk-yellow">شریک رشد و فروش مدای</span> هستیم
+            </h3>
+            <p class="text-sm text-white/70">
+              با سپاس از توجه شما مدیران محترم مدای — برای هماهنگی جلسه فنی و آغاز کمپین پایلوت ۳۰ روزه با ما در ارتباط باشید.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-3 text-sm font-bold">
+              <a href="mailto:info@yektanet.com" class="px-5 py-3 rounded-2xl bg-white/5 border border-white/15 text-white hover:border-yk-yellow transition">
+                info@yektanet.com
+              </a>
+              <a href="https://www.yektanet.com" target="_blank" rel="noopener" class="px-5 py-3 rounded-2xl bg-white/5 border border-white/15 text-white hover:border-yk-yellow transition">
+                www.yektanet.com
+              </a>
+              <a href="tel:02145195000" class="px-5 py-3 rounded-2xl bg-yk-yellow text-black font-black shadow-lg shadow-yk-yellow/20">
+                ۰۲۱-۴۵۱۹۵۰۰۰
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // 1. Mobile Sidebar Toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('mobile-overlay');
+
+    function toggleDrawer(open) {
+      if (open) {
+        sidebar.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        const isClosed = sidebar.classList.contains('translate-x-full');
+        toggleDrawer(isClosed);
+      });
+    }
+    if (overlay) {
+      overlay.addEventListener('click', () => toggleDrawer(false));
+    }
+    document.querySelectorAll('#sidebar-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 1024) toggleDrawer(false);
+      });
+    });
+
+    // 2. Scroll Reveal & Counter Animation
+    const toPersianDigits = (n) => n.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Trigger counters inside revealed element
+          entry.target.querySelectorAll('[data-counter]').forEach(counter => {
+            if (counter.dataset.animated) return;
+            counter.dataset.animated = 'true';
+            const target = parseInt(counter.dataset.counter, 10);
+            const prefix = counter.dataset.prefix || '';
+            const suffix = counter.dataset.suffix || '';
+            let current = 0;
+            const steps = 40;
+            const increment = target / steps;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                counter.textContent = prefix + toPersianDigits(target) + suffix;
+                clearInterval(timer);
+              } else {
+                counter.textContent = prefix + toPersianDigits(Math.floor(current)) + suffix;
+              }
+            }, 30);
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // 3. Active Sidebar Highlight on Scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('#sidebar-nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = 'hero';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 160;
+        if (window.scrollY >= top) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    // 4. Solutions Tabs Switcher
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach(b => {
+          b.classList.remove('active', 'bg-yk-yellow', 'text-black', 'shadow-lg', 'shadow-yk-yellow/20');
+          b.classList.add('glass', 'text-white/80');
+        });
+        btn.classList.add('active', 'bg-yk-yellow', 'text-black', 'shadow-lg', 'shadow-yk-yellow/20');
+        btn.classList.remove('glass', 'text-white/80');
+
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // 5. Creative Strategy Interactive Mockup
+    const creatives = [
+      {
+        feature: 'Virtual Try-On',
+        badge: 'تبلیغ همسان / ویدئویی یکتانت',
+        title: 'قبل از خرید، لباس رو پرو کن!',
+        desc: 'با هوش مصنوعی مدای تن‌خور واقعی لباس رو روی بدن خودت ببین و با خیال راحت از بین ۳۰۰ فروشگاه معتبر سفارش بده.',
+        img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=650&q=80',
+      },
+      {
+        feature: 'AI Product Video',
+        badge: 'Shoppable Video یکتانت',
+        title: 'فقط عکس لباس رو نبین، ویدئوش رو هم ببین!',
+        desc: 'ویدئوهای معرفی تولیدشده با هوش مصنوعی مدای، جزئیات واقعی پارچه و ایستایی لباس رو قبل از خرید نشون میده.',
+        img: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=650&q=80',
+      },
+      {
+        feature: 'Outfit Sets & Cross-Sell',
+        badge: 'ویترین پویای محصول',
+        title: 'استایلت رو کامل کن!',
+        desc: 'ست‌های پیشنهادی و محصولات مکمل را یکجا ببین و بدون دردسر یک استایل کامل و هماهنگ بساز.',
+        img: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=650&q=80',
+      },
+      {
+        feature: 'Unremovable Reviews',
+        badge: 'کمپین ریتارگتینگ اعتماد',
+        title: 'تجربه واقعی خریداران رو بخون!',
+        desc: 'در مدای فروشنده هیچ نظری را نمی‌تواند حذف کند؛ نظرات شفاف خریداران قبلی را قبل از پرداخت ببین.',
+        img: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=650&q=80',
+      },
+      {
+        feature: 'Store Rating System',
+        badge: 'تبلیغ درون‌اپلیکیشن دیوار / روبیکا',
+        title: 'فروشگاه‌ها رو مقایسه کن!',
+        desc: 'بر اساس سرعت ارسال و امتیاز واقعی مشتریان، مطمئن‌ترین فروشگاه آنلاین پوشاک را انتخاب کن.',
+        img: 'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=650&q=80',
+      },
+    ];
+
+    document.querySelectorAll('.creative-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.creative, 10);
+        const item = creatives[idx];
+
+        document.querySelectorAll('.creative-btn').forEach(b => {
+          b.classList.remove('active', 'border-yk-yellow/50', 'bg-yk-yellow/10');
+          b.classList.add('border-white/10');
+        });
+        btn.classList.add('active', 'border-yk-yellow/50', 'bg-yk-yellow/10');
+        btn.classList.remove('border-white/10');
+
+        document.getElementById('preview-feature').textContent = item.feature;
+        document.getElementById('preview-badge').textContent = item.badge;
+        document.getElementById('preview-title').textContent = item.title;
+        document.getElementById('preview-desc').textContent = item.desc;
+        document.getElementById('preview-img').src = item.img;
+      });
+    });
+
+    // 6. Commission-Based Profitability Calculator
+    const inpOrders = document.getElementById('inp-orders');
+    const inpAov = document.getElementById('inp-aov');
+    const inpComm = document.getElementById('inp-comm');
+    const inpCpa = document.getElementById('inp-cpa');
+
+    function formatShortToman(num) {
+      if (num >= 1_000_000_000) return (num / 1_000_000_000).toFixed(2).replace('.', '/') + ' میلیارد';
+      return (num / 1_000_000).toFixed(1).replace('.', '/') + ' میلیون';
+    }
+
+    function updateCalc() {
+      const orders = parseInt(inpOrders.value, 10);
+      const aov = parseInt(inpAov.value, 10);
+      const comm = parseInt(inpComm.value, 10);
+      const cpa = parseInt(inpCpa.value, 10);
+
+      document.getElementById('val-orders').textContent = toPersianDigits(orders.toLocaleString('en-US')) + ' سفارش';
+      document.getElementById('val-aov').textContent = toPersianDigits(aov.toLocaleString('en-US')) + ' تومان';
+      document.getElementById('val-comm').textContent = toPersianDigits(comm) + '٪';
+      document.getElementById('val-cpa').textContent = toPersianDigits(cpa.toLocaleString('en-US')) + ' تومان';
+
+      const gmv = orders * aov;
+      const realRev = gmv * (comm / 100);
+      const adSpend = orders * cpa;
+      const roas = adSpend > 0 ? realRev / adSpend : 0;
+
+      document.getElementById('out-gmv').textContent = toPersianDigits(formatShortToman(gmv));
+      document.getElementById('out-rev').textContent = toPersianDigits(formatShortToman(realRev));
+      document.getElementById('out-spend').textContent = toPersianDigits(formatShortToman(adSpend));
+      document.getElementById('out-roas').textContent = roas.toFixed(2) + 'x';
+
+      const statusEl = document.getElementById('out-status');
+      if (roas >= 1.5) {
+        statusEl.textContent = 'بسیار سودآور (آماده اسکیل)';
+        statusEl.className = 'text-[10px] text-modai-emerald font-bold mt-0.5';
+      } else if (roas >= 1.0) {
+        statusEl.textContent = 'سربه‌سر / سودآور';
+        statusEl.className = 'text-[10px] text-yk-yellow font-bold mt-0.5';
+      } else {
+        statusEl.textContent = 'نیاز به بهینه‌سازی CPA یا AOV';
+        statusEl.className = 'text-[10px] text-modai-coral font-bold mt-0.5';
+      }
+    }
+
+    [inpOrders, inpAov, inpComm, inpCpa].forEach(el => el.addEventListener('input', updateCalc));
+    updateCalc();
+  </script>
+</body>
+</html>
