@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پروپوزال استراتژیک یکتانت × Modai | نسخه نهایی بصری</title>
+<style>
+  :root {
+    --bg: #0B1020;
+    --surface: #121933;
+    --surface-2: #182244;
+    --ink: #F7F9FF;
+    --muted: #B6C0E0;
+    --cobalt: #0047FF;
+    --lime: #B8F227;
+    --orange: #FF5E1A;
+    --gold: #F5C242;
+    --line: rgba(255,255,255,0.12);
+    --side: 284px;
+    --r-xl: 28px;
+    --r-lg: 20px;
+    --shadow: 0 28px 70px -28px rgba(0,0,0,0.65);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Vazirmatn", "IRANSansX", "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  /* Futuristic Fashion-Tech Ambient Glows */
+  .amb {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(900px 520px at 88% 4%, rgba(0,71,255,0.28), transparent 62%),
+      radial-gradient(760px 460px at 10% 88%, rgba(255,94,26,0.2), transparent 60%),
+      radial-gradient(620px 380px at 50% 45%, rgba(184,242,39,0.08), transparent 65%),
+      var(--bg);
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed; top: 16px; bottom: 16px; right: 16px; width: var(--side);
+    background: rgba(13, 19, 40, 0.92); backdrop-filter: blur(20px);
+    border: 1px solid var(--line); border-radius: 26px;
+    padding: 22px 16px; display: flex; flex-direction: column;
+    box-shadow: var(--shadow); z-index: 90;
+    transition: transform 0.35s ease;
+  }
+  .brand-lockup {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--line);
+  }
+  .brand-badge {
+    padding: 5px 10px; border-radius: 10px; font-weight: 900; font-size: 12px; letter-spacing: 0.5px;
+  }
+  .brand-yk { background: var(--gold); color: #0B1020; }
+  .brand-md { background: var(--cobalt); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); }
+  .side-tag {
+    margin: 12px auto 10px; font-size: 10.5px; font-weight: 800;
+    color: var(--lime); background: rgba(184,242,39,0.12); border: 1px solid rgba(184,242,39,0.3);
+    padding: 4px 12px; border-radius: 99px; width: max-content;
+  }
+  .prog { height: 3px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+  .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--lime), var(--cobalt), var(--orange)); }
+  .nav { list-style: none; flex: 1; overflow-y: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    display: flex; align-items: center; gap: 10px; padding: 7.5px 10px; border-radius: 11px;
+    font-size: 12px; color: var(--muted); text-decoration: none; transition: all 0.2s ease;
+  }
+  .nav a .n {
+    width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center;
+    font-size: 10px; font-weight: 800; background: rgba(255,255,255,0.06); color: var(--lime); flex-shrink: 0;
+  }
+  .nav a:hover { background: rgba(255,255,255,0.08); color: #fff; transform: translateX(-3px); }
+  .nav a.active { background: var(--cobalt); color: #fff; font-weight: 800; }
+  .nav a.active .n { background: var(--lime); color: #0B1020; }
+  .side-foot { padding-top: 12px; border-top: 1px solid var(--line); text-align: center; }
+  .side-btn {
+    display: block; background: var(--lime); color: #0B1020; font-weight: 900; font-size: 12.5px;
+    padding: 10px 14px; border-radius: 12px; text-decoration: none; margin-bottom: 6px;
+  }
+  .side-foot small { font-size: 10.5px; color: var(--muted); }
+  .burger {
+    display: none; position: fixed; top: 14px; right: 14px; z-index: 100;
+    width: 46px; height: 46px; border-radius: 14px; background: var(--cobalt); color: #fff;
+    border: 1px solid rgba(255,255,255,0.25); font-size: 20px; cursor: pointer; align-items: center; justify-content: center;
+  }
+
+  /* Main */
+  main { margin-right: calc(var(--side) + 34px); padding: 18px 34px 64px; }
+  section { max-width: 1180px; margin: 0 auto; padding: 68px 0 36px; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.8px;
+    color: var(--lime); background: rgba(184,242,39,0.12); border: 1px solid rgba(184,242,39,0.3);
+    padding: 5px 14px; border-radius: 99px;
+  }
+  h1 { font-size: clamp(30px, 4.1vw, 52px); font-weight: 900; line-height: 1.25; margin: 16px 0 12px; color: #fff; }
+  h2 { font-size: clamp(24px, 2.9vw, 36px); font-weight: 900; line-height: 1.35; margin: 12px 0 10px; color: #fff; }
+  h3 { font-size: 17.5px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .lead { font-size: 15px; color: var(--muted); max-width: 820px; }
+  .accent-lime { color: var(--lime); }
+  .accent-orange { color: var(--orange); }
+
+  /* Hero Editorial Photo Frame */
+  .hero-box {
+    position: relative; border-radius: var(--r-xl); overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.16); box-shadow: var(--shadow);
+    min-height: 540px; display: flex; align-items: flex-end;
+  }
+  .hero-box img.hero-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+    filter: saturate(1.08) contrast(1.04);
+  }
+  .hero-overlay {
+    position: relative; z-index: 2; width: 100%; padding: 36px;
+    background: linear-gradient(180deg, rgba(11,16,32,0.08) 0%, rgba(11,16,32,0.72) 45%, rgba(11,16,32,0.96) 100%);
+  }
+  .hero-scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; max-width: 760px; }
+  .hs-card {
+    background: rgba(18,25,51,0.85); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 14px 16px;
+    text-decoration: none; color: #fff; transition: all 0.25s ease;
+  }
+  .hs-card:hover, .hs-card.rec { border-color: var(--lime); transform: translateY(-3px); }
+  .hs-card b { display: block; font-size: 16px; font-weight: 900; }
+  .hs-card small { font-size: 11px; color: var(--lime); }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 13px;
+    font-size: 13.5px; font-weight: 800; text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+  }
+  .btn-lime { background: var(--lime); color: #0B1020; }
+  .btn-glass { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; text-align: center; }
+  .stat b { display: block; font-size: 24px; font-weight: 900; color: var(--lime); }
+  .stat span { font-size: 12px; color: var(--muted); }
+
+  /* Photo Cards & Grids */
+  .grid { display: grid; gap: 20px; margin-top: 22px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+
+  .photo-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+    overflow: hidden; box-shadow: var(--shadow); transition: transform 0.35s ease, border-color 0.35s ease;
+  }
+  .photo-card:hover { transform: translateY(-5px); border-color: var(--lime); }
+  .photo-card .media { aspect-ratio: 16/9; overflow: hidden; background: var(--surface-2); position: relative; }
+  .photo-card .media img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; transition: transform 0.5s ease; }
+  .photo-card:hover .media img { transform: scale(1.04); }
+  .photo-card .body { padding: 18px; }
+  .photo-card p { font-size: 13px; color: var(--muted); }
+
+  /* Service Mockup Cards with Real Photos */
+  .srv-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl);
+    padding: 22px; margin-bottom: 18px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+  }
+  .srv-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  .sbox { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 12px; padding: 11px; }
+  .sbox strong { display: block; font-size: 11px; color: var(--lime); margin-bottom: 2px; }
+  .sbox span { font-size: 12.2px; color: var(--ink); }
+  .mockup-frame {
+    background: #0A0F1F; border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; overflow: hidden;
+  }
+  .mockup-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px; background: rgba(255,255,255,0.05); font-size: 11px; color: var(--muted);
+  }
+  .mockup-frame img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .mockup-caption { padding: 12px 14px; font-size: 12px; color: #fff; background: linear-gradient(90deg, rgba(0,71,255,0.35), rgba(255,94,26,0.25)); }
+
+  /* Journey */
+  .journey { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 22px; }
+  .j-step { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 14px; text-align: center; }
+  .j-step .idx { width: 32px; height: 32px; border-radius: 9px; background: var(--cobalt); color: var(--lime); display: grid; place-items: center; font-weight: 900; margin: 0 auto 8px; }
+
+  /* Tables & Budget */
+  .tbl-wrap { overflow-x: auto; margin-top: 18px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 12.8px; min-width: 740px; }
+  th { text-align: right; color: var(--muted); padding: 6px 14px; font-size: 11.5px; }
+  td { background: var(--surface); padding: 13px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { border-right: 1px solid var(--line); border-radius: 0 12px 12px 0; font-weight: 800; color: #fff; }
+  td:last-child { border-left: 1px solid var(--line); border-radius: 12px 0 0 12px; }
+  tr.total-row td { background: var(--cobalt); color: #fff; font-weight: 900; }
+
+  .b-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; background: var(--surface); border: 1px solid var(--line); padding: 6px; border-radius: 16px; margin: 20px 0 18px; }
+  .b-tab { border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: 13.5px; font-weight: 800; padding: 10px 20px; border-radius: 11px; cursor: pointer; }
+  .b-tab.active { background: var(--lime); color: #0B1020; }
+  .b-layout { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: center; }
+  .donut-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 24px; text-align: center; }
+  .donut { width: 210px; height: 210px; border-radius: 50%; margin: 0 auto 14px; position: relative; }
+  .donut::after { content: ""; position: absolute; inset: 34px; border-radius: 50%; background: var(--surface); }
+  .donut-c { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; }
+  .donut-c b { font-size: 25px; font-weight: 900; color: #fff; display: block; }
+  .donut-c small { font-size: 11px; color: var(--muted); }
+  .bar-item { margin-bottom: 10px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .bar-tr { height: 8px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+  .bar-fl { height: 100%; border-radius: 99px; }
+  .notice { margin-top: 16px; background: rgba(245,194,66,0.12); border: 1px solid rgba(245,194,66,0.35); border-radius: 14px; padding: 14px 18px; font-size: 12.5px; color: #FFE8A3; }
+
+  .tl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+  .tl-card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--lime); border-radius: 18px; padding: 20px; }
+  .tl-card small { color: var(--lime); font-weight: 800; font-size: 11px; display: block; margin-bottom: 4px; }
+
+  .closing { background: linear-gradient(135deg, var(--cobalt), #10193B); border: 1px solid rgba(255,255,255,0.2); border-radius: 30px; padding: 48px 34px; text-align: center; }
+  footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 20px; }
+
+  @media (max-width: 1120px) {
+    .srv-card, .b-layout { grid-template-columns: 1fr; }
+    .g4, .stats, .tl-grid { grid-template-columns: repeat(2, 1fr); }
+    .g3, .journey { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .sidebar { transform: translateX(120%); }
+    .sidebar.open { transform: translateX(0); }
+    .burger { display: flex; }
+    main { margin-right: 0; padding: 14px 16px 48px; }
+    .hero-scenarios, .g2, .g3, .g4, .stats, .tl-grid, .journey, .srv-meta { grid-template-columns: 1fr; }
+    .hero-overlay { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="amb"></div>
+<button class="burger" id="burger" aria-label="منو">☰</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand-lockup">
+    <span class="brand-badge brand-yk">YEKTANET</span>
+    <span style="color:var(--lime)">×</span>
+    <span class="brand-badge brand-md">MODAI</span>
+  </div>
+  <span class="side-tag">FASHION-TECH PITCH · 1405</span>
+  <div class="prog"><i id="progBar"></i></div>
+  <ul class="nav" id="navList">
+    <li><a href="#cover" class="active"><span class="n">۰۱</span>معرفی همکاری</a></li>
+    <li><a href="#business"><span class="n">۰۲</span>شناخت Modai</a></li>
+    <li><a href="#opportunity"><span class="n">۰۳</span>مخاطبان و فرصت رشد</a></li>
+    <li><a href="#strategy"><span class="n">۰۴</span>استراتژی تبلیغاتی</a></li>
+    <li><a href="#architecture"><span class="n">۰۵</span>معماری کمپین</a></li>
+    <li><a href="#services"><span class="n">۰۶</span>سرویس‌های منتخب یکتانت</a></li>
+    <li><a href="#creative"><span class="n">۰۷</span>Creative Strategy</a></li>
+    <li><a href="#mediamix"><span class="n">۰۸</span>Media Mix</a></li>
+    <li><a href="#budget"><span class="n">۰۹</span>سناریوهای سرمایه‌گذاری</a></li>
+    <li><a href="#actionplan"><span class="n">۱۰</span>Action Plan ماه اول</a></li>
+    <li><a href="#roadmap"><span class="n">۱۱</span>نقشه راه ماه‌های بعد</a></li>
+    <li><a href="#tech"><span class="n">۱۲</span>زیرساخت فنی</a></li>
+    <li><a href="#closing"><span class="n">۱۳</span>جمع‌بندی و شروع</a></li>
+  </ul>
+  <div class="side-foot">
+    <a href="#budget" class="side-btn">مقایسه سناریوهای بودجه</a>
+    <small>طراحی اختصاصی برای modai.fashion</small>
+  </div>
+</aside>
+
+<main>
+  <!-- 01 COVER / HERO -->
+  <section id="cover" style="padding-top:16px;border-bottom:none">
+    <div class="hero-box">
+      <img class="hero-bg" src="image_generation_content/Futuristic_Fashion_Tech_Trio" alt="مدل‌های مدرن پوشاک با استایل تعاملی Modai" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22600%22><rect fill=%22%230B1020%22 width=%221200%22 height=%22600%22/></svg>'">
+      <div class="hero-overlay">
+        <span class="eyebrow">Yektanet × Modai · 2026</span>
+        <h1>از کشف استایل تا <span class="accent-lime">تجربه خرید</span>؛ رشد هوشمند اکوسیستم Modai</h1>
+        <p class="lead">برنامه اجرایی و رسانه‌ای یکتانت برای جذب خریداران واقعی برای حدود <b>۳۰۰ فروشگاه فعال پوشاک</b> روی <b>modai.fashion</b> (نه جذب فروشگاه جدید)؛ با تمرکز بر محصول‌محور، ریتارگتینگ و ویدیوهای AI.</p>
+        <div class="hero-scenarios">
+          <a href="#budget" class="hs-card" data-jump="0"><b>۵۰۰ میلیون</b><small>ورود هدفمند / ماه</small></a>
+          <a href="#budget" class="hs-card rec" data-jump="1"><b>۸۰۰ میلیون</b><small>توسعه‌یافته با ویدیو ★</small></a>
+          <a href="#budget" class="hs-card" data-jump="2"><b>۱ میلیارد</b><small>گسترده و چندکاناله / ماه</small></a>
+        </div>
+        <div class="btn-row">
+          <a href="#strategy" class="btn btn-lime">مشاهده استراتژی ←</a>
+          <a href="#budget" class="btn btn-glass">بررسی سناریوهای بودجه</a>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>۱۱۰+ میلیون</b><span>دیوایس متصل به تبلیغات یکتانت</span></div>
+      <div class="stat"><b>۶۰ میلیارد</b><span>نمایش تبلیغ در ماه (مستندات یکتانت)</span></div>
+      <div class="stat"><b>۱۰,۰۰۰+</b><span>رسانه معتبر در شبکه یکتانت</span></div>
+      <div class="stat"><b>۳۰۰</b><span>فروشگاه آنلاین فعال پوشاک روی Modai</span></div>
+    </div>
+  </section>
+
+  <!-- 02 BUSINESS -->
+  <section id="business">
+    <span class="eyebrow">۰۲ · Business Understanding</span>
+    <h2>شناخت <span class="accent-lime">Modai</span> و ویژگی‌های متمایز محصول</h2>
+    <p class="lead">مدل درآمدی Modai بر مبنای سهم از فروش حدود ۳۰۰ فروشگاه فعال است. مزیت‌های محصولی مستقیماً به محور تبلیغات تبدیل می‌شوند:</p>
+    <div class="grid g3">
+      <div class="photo-card">
+        <div class="media"><img src="image_generation_content/7104841028128047969" alt="ویدئوهای AI معرفی محصول پوشاک"></div>
+        <div class="body"><h3>ویدئوهای AI معرفی محصول</h3><p>نمایش حرکت و افت لباس در قاب‌های ویدیویی کوتاه برای کاهش تردید پیش از خرید.</p></div>
+      </div>
+      <div class="photo-card">
+        <div class="media"><img src="image_generation_content/11862427592268480804" alt="پرو مجازی لباس Virtual Try-On"></div>
+        <div class="body"><h3>قابلیت Virtual Try-On</h3><p>قلاب تبلیغاتی متمایز برای تجربه پرو مجازی لباس و افزایش نرخ درگیری کاربر.</p></div>
+      </div>
+      <div class="photo-card">
+        <div class="media"><img src="image_generation_content/4591420189471227970" alt="امتیاز فروشگاه‌ها و نظرات واقعی"></div>
+        <div class="body"><h3>امتیاز و نظرات غیرقابل‌حذف</h3><p>امتیازدهی سرعت ارسال، نظرات واقعی خریداران و پیشنهاد ست‌های مکمل برای خرید چندمحصولی.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 AUDIENCE -->
+  <section id="opportunity">
+    <span class="eyebrow">۰۳ · Audience Segmentation</span>
+    <h2>مخاطبان و <span class="accent-lime">فرصت رشد تفکیک‌شده</span></h2>
+    <p class="lead">سهم خریداران خانم در حال حاضر بیشتر است، اما پلتفرم محدودیت جنسیتی یا سنی ندارد و دسته‌بندی فعلی صرفاً پوشاک است.</p>
+    <div class="grid g3">
+      <div class="photo-card">
+        <div class="media"><img src="image_generation_content/11862427592268480804" alt="پوشاک زنانه با حجاب مدرن"></div>
+        <div class="body"><h3>پوشاک زنانه و استایل روزمره</h3><p>اولویت تست فاز اول با تمرکز بر مانتو، ترنچ‌کت، شال و ست‌های هماهنگ.</p></div>
+      </div>
+      <div class="photo-card">
+        <div class="media"><img src="image_generation_content/1200011733623546946" alt="پوشاک مردانه مدرن"></div>
+        <div class="body"><h3>پوشاک مردانه</h3><p>تست تفکیک‌شده برای اورشرت، تیشرت، شلوارهای مدرن و مقایسه فروشگاه‌ها.</p></div>
+      </div>
+      <div class="photo-card">
+        <div class="media"><img src="image_generation_content/7104841028128047969" alt="مد و فشن و ست‌سازی"></div>
+        <div class="body"><h3>مد، فشن و ست‌سازی</h3><p>مخاطبان علاقه‌مند به Try-On، ویدئوهای AI و تکمیل سبد خرید با محصولات مکمل.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 STRATEGY -->
+  <section id="strategy">
+    <span class="eyebrow">۰۴ · Advertising Strategy</span>
+    <h2>استراتژی ۶‌محوره <span class="accent-lime">اختصاصی Modai</span></h2>
+    <div class="grid g3">
+      <div class="photo-card"><div class="body"><h3>۱. Product Discovery</h3><p>معرفی محصولات جذاب و پرفروش فروشگاه‌های Modai به مخاطبان جدید.</p></div></div>
+      <div class="photo-card"><div class="body"><h3>۲. Fashion Audience Acquisition</h3><p>تست تفکیک‌شده گروه‌های پوشاک زنانه، مردانه، روزمره و رسمی.</p></div></div>
+      <div class="photo-card"><div class="body"><h3>۳. Product Retargeting</h3><p>بازگرداندن بازدیدکنندگان محصول، Try-On و سبد خرید رهاشده (مشروط به امکان ردیابی فنی).</p></div></div>
+      <div class="photo-card"><div class="body"><h3>۴. Creative-led Advertising</h3><p>تبدیل مزیت‌های محصولی Modai به قلاب‌های اصلی خلاقه‌های تبلیغاتی.</p></div></div>
+      <div class="photo-card"><div class="body"><h3>۵. Basket Expansion</h3><p>معرفی ست‌های پوشاک و محصولات مکمل برای افزایش خرید چندمحصولی.</p></div></div>
+      <div class="photo-card"><div class="body"><h3>۶. Repeat Engagement</h3><p>بازگرداندن کاربران قبلی از طریق یکتانت و نجوا (مشروط به زیرساخت و اتصال فنی).</p></div></div>
+    </div>
+  </section>
+
+  <!-- 05 ARCHITECTURE -->
+  <section id="architecture">
+    <span class="eyebrow">۰۵ · Campaign Architecture</span>
+    <h2>معماری کمپین و <span class="accent-lime">مسیر حرکت مخاطب</span></h2>
+    <div class="journey">
+      <div class="j-step"><div class="idx">۱</div><h3>کشف محصول</h3><p>همسان، ویترین و ویدیویی</p></div>
+      <div class="j-step"><div class="idx">۲</div><h3>تعامل</h3><p>ویدئو AI و Try-On</p></div>
+      <div class="j-step"><div class="idx">۳</div><h3>مقایسه</h3><p>امتیاز و نظرات واقعی</p></div>
+      <div class="j-step"><div class="idx">۴</div><h3>بازگشت</h3><p>ریتارگتینگ و ست مکمل</p></div>
+      <div class="j-step"><div class="idx">۵</div><h3>تکرار</h3><p>پوش و نجوا</p></div>
+    </div>
+  </section>
+
+  <!-- 06 SERVICES -->
+  <section id="services">
+    <span class="eyebrow">۰۶ · Selected Yektanet Services</span>
+    <h2>سرویس‌های <span class="accent-lime">منتخب یکتانت</span> با موکاپ تصویری</h2>
+
+    <div class="srv-card">
+      <div>
+        <span class="eyebrow">اولویت بالا · جذب جدید</span>
+        <h3>۱. تبلیغات همسان (Native Ads)</h3>
+        <p>نمایش طبیعی در بیش از ۲,۳۰۰ وب‌سایت میزبان با ظرفیت بیش از ۱ میلیارد نمایش روزانه.</p>
+        <div class="srv-meta">
+          <div class="sbox"><strong>کاربرد در Modai</strong><span>کشف محصول و تست تفکیک‌شده پیام‌های خلاقانه.</span></div>
+          <div class="sbox"><strong>مخاطب هدف</strong><span>علاقه‌مندان مد، سبک زندگی و وب فارسی.</span></div>
+          <div class="sbox"><strong>سناریو</strong><span>هدایت به صفحه Try-On و ست‌های پرفروش.</span></div>
+          <div class="sbox"><strong>جایگاه بودجه</strong><span>ستون اصلی هر سه سناریو.</span></div>
+        </div>
+      </div>
+      <div class="mockup-frame">
+        <div class="mockup-bar"><span>پیشنهاد روز · رسانه میزبان</span><span>Native Ad</span></div>
+        <img src="image_generation_content/4591420189471227970" alt="موکاپ تبلیغات همسان Modai">
+        <div class="mockup-caption">ست‌های منتخب ۳۰۰ فروشگاه با امکان مقایسه امتیاز ارسال</div>
+      </div>
+    </div>
+
+    <div class="srv-card">
+      <div>
+        <span class="eyebrow">اولویت بالا · خودکارسازی</span>
+        <h3>۲. کمپین محصول‌محور و ویترین محصول</h3>
+        <p>ایجاد خودکار آیتم‌های تبلیغاتی از روی فید محصولات بدون نیاز به طراحی دستی.</p>
+        <div class="srv-meta">
+          <div class="sbox"><strong>کاربرد در Modai</strong><span>نمایش لباس‌های منتخب و تخفیف‌دار.</span></div>
+          <div class="sbox"><strong>مخاطب هدف</strong><span>کاربران دارای نیت بررسی و مقایسه.</span></div>
+          <div class="sbox"><strong>سناریو</strong><span>ویترین فصلی پوشاک زنانه و مردانه.</span></div>
+          <div class="sbox"><strong>جایگاه بودجه</strong><span>فعال در ۵۰۰، ۸۰۰ و ۱۰۰۰ میلیون.</span></div>
+        </div>
+      </div>
+      <div class="mockup-frame">
+        <div class="mockup-bar"><span>ویترین محصول</span><span>Product Ads</span></div>
+        <img src="image_generation_content/1200011733623546946" alt="موکاپ ویترین محصول Modai">
+        <div class="mockup-caption">نمایش مستقیم آیتم‌ها و محصولات مکمل در شبکه یکتانت</div>
+      </div>
+    </div>
+
+    <div class="srv-card">
+      <div>
+        <span class="eyebrow">بازگشت هوشمند</span>
+        <h3>۳. ریتارگتینگ، ویدیویی، درون‌اپ و نجوا</h3>
+        <p>تکمیل قیف با ریتارگتینگ محصول، تبلیغات ویدیویی همسان/Shoppable، درون‌اپلیکیشن، بنری ویژه و ریتنشن با نجوا.</p>
+        <div class="srv-meta">
+          <div class="sbox"><strong>ریتارگتینگ</strong><span>بازگرداندن سبد رهاشده (غیر iOS).</span></div>
+          <div class="sbox"><strong>ویدیو AI</strong><span>فعال‌سازی از سناریوی ۸۰۰ میلیون.</span></div>
+          <div class="sbox"><strong>بنری ویژه</strong><span>تکرار برند در سناریوی ۱ میلیارد.</span></div>
+          <div class="sbox"><strong>نجوا</strong><span>مشروط به زیرساخت و اتصال فنی.</span></div>
+        </div>
+      </div>
+      <div class="mockup-frame">
+        <div class="mockup-bar"><span>Shoppable AI Video &amp; Retargeting</span><span>Full Funnel</span></div>
+        <img src="image_generation_content/7104841028128047969" alt="موکاپ ویدیویی و ریتارگتینگ Modai">
+        <div class="mockup-caption">استفاده از ویدئوهای AI محصول برای تعامل عمیق‌تر</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 CREATIVE STRATEGY -->
+  <section id="creative">
+    <span class="eyebrow">۰۷ · Creative Strategy</span>
+    <h2>نمونه خلاقه‌های <span class="accent-lime">اختصاصی Modai</span></h2>
+    <div class="grid g3">
+      <div class="photo-card"><div class="media"><img src="image_generation_content/11862427592268480804" alt="قبل از خرید پروش کن"></div><div class="body"><h3>«قبل از خرید، پروش کن.»</h3><p>قلاب اصلی برای Virtual Try-On در همسان و درون‌اپ.</p></div></div>
+      <div class="photo-card"><div class="media"><img src="image_generation_content/7104841028128047969" alt="لباس رو فقط نبین ویدئوش رو ببین"></div><div class="body"><h3>«لباس رو فقط نبین، ویدئوش رو ببین.»</h3><p>قلاب اصلی برای ویدیوهای AI و Shoppable Video.</p></div></div>
+      <div class="photo-card"><div class="media"><img src="image_generation_content/4591420189471227970" alt="استایلت رو کامل کن"></div><div class="body"><h3>«استایلت رو کامل کن» &amp; «تجربه واقعی»</h3><p>تاکید بر ست‌سازی، نظرات غیرقابل‌حذف و مقایسه فروشگاه‌ها.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 08 MEDIA MIX -->
+  <section id="mediamix">
+    <span class="eyebrow">۰۸ · Media Mix</span>
+    <h2>ترکیب رسانه‌ای <span class="accent-lime">پیشنهادی</span></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>سرویس یکتانت</th><th>نقش در استراتژی Modai</th><th>دسته هدف</th><th>مرحله مسیر مخاطب</th></tr></thead>
+        <tbody>
+          <tr><td>تبلیغات همسان</td><td>جذب خریداران جدید و تست پیام‌های خلاقانه</td><td>زنانه، مردانه، رسمی، روزمره</td><td>کشف محصول</td></tr>
+          <tr><td>محصول‌محور و ویترین</td><td>نمایش خودکار لباس‌های منتخب و تخفیف‌دار</td><td>مخاطبان دارای نیت بررسی</td><td>کشف و مقایسه</td></tr>
+          <tr><td>ریتارگتینگ محصول</td><td>بازگشت سبد رهاشده و پیشنهاد ست مکمل</td><td>بازدیدکنندگان قبلی (غیر iOS)</td><td>بازگشت و تبدیل</td></tr>
+          <tr><td>ویدیویی و Shoppable</td><td>استفاده از ویدئوهای AI معرفی لباس</td><td>کاربران موبایل و دسکتاپ</td><td>تعامل عمیق</td></tr>
+          <tr><td>درون‌اپلیکیشن</td><td>دسترسی گسترده به کاربران موبایل‌محور</td><td>استایل روزمره، جوان، فشن</td><td>کشف محصول</td></tr>
+          <tr><td>بنری (جایگاه ویژه)</td><td>تکرار دیده‌شدن برند در پیک‌های فصلی</td><td>مخاطبان رسانه‌های سبک زندگی</td><td>آگاهی و اعتبار</td></tr>
+          <tr><td>پوش و نجوا</td><td>اطلاع‌رسانی سریع و بازگشت کاربران قبلی</td><td>کاربران ثبت‌نام‌شده و بازدیدکننده</td><td>تکرار تعامل</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 09 BUDGET SCENARIOS -->
+  <section id="budget">
+    <span class="eyebrow">۰۹ · Investment Scenarios</span>
+    <h2>سه سناریوی <span class="accent-lime">سرمایه‌گذاری ماهانه</span></h2>
+    <p class="lead">این ارقام برنامه پیشنهادی تخصیص بودجه رسانه‌ای هستند و هیچ‌گونه تعهد یا تضمین اقتصادی (CPA، ROAS، CAC یا نرخ تبدیل) محسوب نمی‌شوند.</p>
+
+    <div class="b-tabs" id="bTabs">
+      <button class="b-tab active" data-idx="0">۵۰۰ میلیون تومان</button>
+      <button class="b-tab" data-idx="1">۸۰۰ میلیون تومان ★</button>
+      <button class="b-tab" data-idx="2">۱ میلیارد تومان</button>
+    </div>
+
+    <div class="b-layout">
+      <div class="donut-card">
+        <div class="donut" id="bDonut"><div class="donut-c"><div><b id="bTotal">۵۰۰</b><small>میلیون تومان / ماه</small></div></div></div>
+        <h3 id="bTitle" style="font-size:15px"></h3>
+        <p id="bDesc" style="font-size:12px;color:var(--muted)"></p>
+      </div>
+      <div class="photo-card" style="padding:20px" id="bBars"></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>سرویس تبلیغاتی</th><th>نوع کمپین</th><th>هدف اجرایی</th><th>بودجه ماهانه</th><th>سهم</th><th>دلیل انتخاب این تخصیص</th></tr>
+        </thead>
+        <tbody id="bTbody"></tbody>
+      </table>
+    </div>
+    <div class="notice"><b>شفافیت تجاری:</b> تخصیص‌های فوق بر اساس داده‌های واقعی موجود در کمپین‌ها در ماه‌های بعد پایش و بازتخصیص می‌شوند.</div>
+  </section>
+
+  <!-- 10 ACTION PLAN -->
+  <section id="actionplan">
+    <span class="eyebrow">۱۰ · Month 1 Action Plan</span>
+    <h2>برنامه اجرایی <span class="accent-lime">۳۰ روز اول</span></h2>
+    <div class="tl-grid">
+      <div class="tl-card"><small>هفته اول</small><h3>راه‌اندازی فنی</h3><p>نصب اسکریپت، فید محصولات، UTM و بررسی اتصال نجوا.</p></div>
+      <div class="tl-card"><small>هفته دوم</small><h3>شروع کمپین‌ها</h3><p>لنچ همسان، ویترین و ریتارگتینگ با ۵ پیام کلیدی.</p></div>
+      <div class="tl-card"><small>هفته سوم</small><h3>پایش و پالایش</h3><p>بررسی تعامل سگمنت‌ها و اصلاح خلاقه‌های کم‌بازده.</p></div>
+      <div class="tl-card"><small>هفته چهارم</small><h3>بازتخصیص ماه دوم</h3><p>گزارش شفاف و تنظیم بودجه برای ماه دوم.</p></div>
+    </div>
+  </section>
+
+  <!-- 11 ROADMAP -->
+  <section id="roadmap">
+    <span class="eyebrow">۱۱ · Growth Roadmap</span>
+    <h2>نقشه راه <span class="accent-lime">ماه‌های بعد</span></h2>
+    <div class="grid g4">
+      <div class="photo-card"><div class="body"><h3>ماه اول</h3><p>راه‌اندازی، تست و شناخت پیام‌های برنده.</p></div></div>
+      <div class="photo-card"><div class="body"><h3>ماه دوم</h3><p>اصلاح تخصیص و توسعه ترکیب رسانه‌ای.</p></div></div>
+      <div class="photo-card"><div class="body"><h3>ماه سوم</h3><p>مقیاس‌دهی کمپین‌های موفق و گسترش دسته‌ها.</p></div></div>
+      <div class="photo-card"><div class="body"><h3>ماه چهارم به بعد</h3><p>استمرار، تنوع فصلی و تعمیق بازگشت با نجوا.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 12 TECH -->
+  <section id="tech">
+    <span class="eyebrow">۱۲ · Technical Requirements</span>
+    <h2>زیرساخت فنی و <span class="accent-lime">الزامات اجرا</span></h2>
+    <div class="grid g3">
+      <div class="photo-card"><div class="body"><h3>۱. اسکریپت و ایونت‌ها</h3><p>نصب اسکریپت یکتانت روی هدر modai.fashion؛ اتصال رویدادهای Try-On و ویدئو مشروط به تأیید فنی.</p></div></div>
+      <div class="photo-card"><div class="body"><h3>۲. فید استاندارد</h3><p>تصویر، قیمت، تخفیف، دسته و موجودی برای ویترین و ریتارگتینگ محصول.</p></div></div>
+      <div class="photo-card"><div class="body"><h3>۳. UTM و نجوا</h3><p>UTM اختصاصی برای هر سرویس و بررسی زیرساخت پوش، ایمیل و پیامک نجوا.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 13 CLOSING -->
+  <section id="closing" style="border-bottom:none">
+    <div class="closing">
+      <span class="eyebrow" style="margin-bottom:12px">۱۳ · Next Step</span>
+      <h2>آماده شروع فاز اول همکاری با Modai</h2>
+      <p>با انتخاب سناریوی ۵۰۰، ۸۰۰ یا ۱۰۰۰ میلیون تومان در ماه، تیم یکتانت فرآیند نصب فنی، اتصال فید و اجرای کمپین‌ها را آغاز می‌کند.</p>
+      <a href="#budget" class="btn btn-lime">انتخاب سناریوی بودجه</a>
+    </div>
+    <footer>پروپوزال استراتژیک همکاری یکتانت × Modai · نسخه نهایی هماهنگ با هویت بصری تأییدشده</footer>
+  </section>
+</main>
+
+<script>
+  const fa = n => n.toLocaleString('fa-IR');
+  const SCENARIOS = [{"id": "s500", "total": 500, "label": "۵۰۰ میلیون تومان", "subtitle": "ورود هدفمند و اقتصادی", "recommended": false, "desc": "تمرکز بر هسته‌ی اصلی کشف محصول (تبلیغات همسان و ویترین محصول)، بازگرداندن ترافیک با ریتارگتینگ و شروع کنترل‌شده موبایل و ریتنشن.", "items": [{"name": "تبلیغات همسان (Native Ads)", "type": "کشف محصول / تفکیک سگمنت", "goal": "جذب مخاطبان پوشاک زنانه، مردانه و روزمره", "amount": 150, "color": "#0047FF", "reason": "بیشترین مقیاس‌پذیری و انعطاف برای تست پیام‌های خلاقانه روی ۲,۳۰۰+ رسانه."}, {"name": "کمپین محصول‌محور و ویترین", "type": "Product Discovery", "goal": "نمایش خودکار لباس‌های منتخب و تخفیف‌دار", "amount": 120, "color": "#FF6A00", "reason": "حذف هزینه طراحی دستی و نمایش مستقیم محصولات ۳۰۰ فروشگاه فعال."}, {"name": "ریتارگتینگ و ریتارگتینگ محصول", "type": "بازگشت کاربر (غیر iOS)", "goal": "بازگرداندن سبد رهاشده و کالاهای دیده‌شده", "amount": 110, "color": "#A3E635", "reason": "جلوگیری از ریزش ترافیک جذب‌شده و تحریک تکمیل خرید."}, {"name": "تبلیغات درون‌اپلیکیشن (In-App)", "type": "پوشش موبایل", "goal": "جذب مخاطب جوان و استایل روزمره", "amount": 60, "color": "#38BDF8", "reason": "دسترسی به کاربران موبایل‌محور علاقه‌مند به مد و فشن."}, {"name": "پوش نوتیفیکیشن یکتانت", "type": "جذب سریع وب", "goal": "اطلاع‌رسانی کمپین‌های فصلی و Try-On", "amount": 30, "color": "#FACC15", "reason": "ارسال سریع پیام در موج‌های تخفیفی و معرفی قابلیت‌های جدید."}, {"name": "ریتنشن مارکتینگ با نجوا", "type": "Repeat Engagement", "goal": "راه‌اندازی پوش/ایمیل/پیامک (مشروط به اتصال فنی)", "amount": 30, "color": "#A78BFA", "reason": "ساخت زیرساخت بازگشت کاربران قبلی و معرفی ست‌های مکمل."}]}, {"id": "s800", "total": 800, "label": "۸۰۰ میلیون تومان", "subtitle": "توسعه‌یافته با ویدیو (پیشنهادی)", "recommended": true, "desc": "افزودن تبلیغات ویدیویی همسان و Shoppable Video برای بهره‌برداری مستقیم از ویدئوهای AI معرفی لباس، در کنار تعمیق سگمنت‌های پوشاک.", "items": [{"name": "تبلیغات همسان (Native Ads)", "type": "کشف محصول / چندسگمنته", "goal": "تست هم‌زمان زنانه، مردانه، رسمی و روزمره", "amount": 200, "color": "#0047FF", "reason": "توسعه هم‌زمان پوشش سگمنت‌های مختلف بدون رقابت داخلی بین آن‌ها."}, {"name": "کمپین محصول‌محور و ویترین", "type": "Product Discovery", "goal": "گسترش دسته‌های محصول نمایش‌داده‌شده", "amount": 160, "color": "#FF6A00", "reason": "افزایش عمق نمایش کالاهای متنوع از فروشگاه‌های فعال."}, {"name": "ریتارگتینگ و ریتارگتینگ محصول", "type": "بازگشت و ست‌سازی", "goal": "بازگشت سبد رهاشده + پیشنهاد محصولات مکمل", "amount": 140, "color": "#A3E635", "reason": "هم‌راستا با افزایش ترافیک ورودی برای پوشش کامل قیف بازگشت."}, {"name": "تبلیغات ویدیویی و Shoppable Video", "type": "Creative-led Video", "goal": "نمایش ویدئوهای AI محصول با لینک مستقیم", "amount": 120, "color": "#F97316", "reason": "بهره‌برداری مستقیم از مزیت رقابتی ویدئوهای AI تولیدشده در Modai."}, {"name": "تبلیغات درون‌اپلیکیشن (In-App)", "type": "پوشش موبایل گسترده", "goal": "افزایش دسترسی به مخاطبان اپلیکیشن‌محور", "amount": 90, "color": "#38BDF8", "reason": "تقویت حضور در اپلیکیشن‌های پربازدید سبک زندگی و مد."}, {"name": "پوش نوتیفیکیشن یکتانت", "type": "جذب سریع وب", "goal": "تشدید پوشش در موج‌های تخفیفی", "amount": 45, "color": "#FACC15", "reason": "پشتیبانی سریع از کمپین‌های مناسبتی و کالکشن‌های فصلی."}, {"name": "ریتنشن مارکتینگ با نجوا", "type": "Repeat Engagement", "goal": "بازگرداندن بازدیدکنندگان (مشروط به اتصال فنی)", "amount": 45, "color": "#A78BFA", "reason": "افزایش فرکانس ارتباط با کاربران ثبت‌نام‌شده با ست‌های جدید."}]}, {"id": "s1000", "total": 1000, "label": "۱ میلیارد تومان", "subtitle": "گسترده و چندکاناله", "recommended": false, "desc": "فعال‌سازی هم‌زمان تمام کانال‌های منتخب شامل جایگاه‌های بنری ویژه، مقیاس‌دهی ویدیوهای AI و بیشترین پوشش جذب مخاطب جدید و ریتارگتینگ.", "items": [{"name": "تبلیغات همسان (Native Ads)", "type": "کشف محصول پیشرفته", "goal": "پوشش حداکثری سگمنت‌های مد و فشن", "amount": 220, "color": "#0047FF", "reason": "حفظ جریان اصلی کشف محصول در سطح گسترده وب فارسی."}, {"name": "کمپین محصول‌محور و ویترین", "type": "Product Discovery", "goal": "حداکثر پوشش فروشگاه‌ها و کالاهای منتخب", "amount": 180, "color": "#FF6A00", "reason": "مقیاس‌دهی نمایش خودکار محصولات متنوع با نیت بررسی."}, {"name": "ریتارگتینگ و ریتارگتینگ محصول", "type": "بازگشت و ست‌سازی", "goal": "پوشش پیوسته سبد رهاشده و مکمل‌ها", "amount": 160, "color": "#A3E635", "reason": "حفظ تعادل بین حجم بالای ورودی جدید و بودجه بازگشت."}, {"name": "تبلیغات ویدیویی و Shoppable Video", "type": "Creative-led Video", "goal": "توسعه مقیاس ویدئوهای AI معرفی لباس", "amount": 150, "color": "#F97316", "reason": "ایجاد درگیری عمیق‌تر و نمایش واقعی تن‌خور برای مخاطبان جدید."}, {"name": "تبلیغات بنری (جایگاه‌های ویژه)", "type": "تکرار دیده‌شدن برند", "goal": "حضور پررنگ در رسانه‌های سبک زندگی", "amount": 100, "color": "#E5A900", "reason": "افزایش اعتبار برند Modai در کنار جذب مستقیم محصول‌محور."}, {"name": "تبلیغات درون‌اپلیکیشن (In-App)", "type": "پوشش موبایل", "goal": "جذب مخاطب جدید در اپ‌های پرمخاطب", "amount": 90, "color": "#38BDF8", "reason": "پوشش مکمل در کنار شبکه وب و ویدیو."}, {"name": "پوش نوتیفیکیشن یکتانت", "type": "جذب سریع وب", "goal": "پشتیبانی لحظه‌ای از کمپین‌های فصلی", "amount": 50, "color": "#FACC15", "reason": "رسیدن سریع به کاربران وب در کمپین‌های زمان‌محدود."}, {"name": "ریتنشن مارکتینگ با نجوا", "type": "Repeat Engagement", "goal": "تعمیق چرخه بازگشت (مشروط به اتصال فنی)", "amount": 50, "color": "#A78BFA", "reason": "تقویت تکرار تعامل کاربران فعلی در بلندمدت."}]}];
+
+  const burger = document.getElementById('burger');
+  const sidebar = document.getElementById('sidebar');
+  burger.addEventListener('click', () => sidebar.classList.toggle('open'));
+  document.querySelectorAll('#navList a').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+  const navLinks = [...document.querySelectorAll('#navList a')];
+  const secs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+  const progBar = document.getElementById('progBar');
+  window.addEventListener('scroll', () => {
+    const st = document.documentElement.scrollTop;
+    const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    progBar.style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+    let cur = 0;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.36) cur = i; });
+    navLinks.forEach((a, i) => a.classList.toggle('active', i === cur));
+  }, { passive: true });
+
+  const bTabs = [...document.querySelectorAll('.b-tab')];
+  const bDonut = document.getElementById('bDonut');
+  const bTotal = document.getElementById('bTotal');
+  const bTitle = document.getElementById('bTitle');
+  const bDesc = document.getElementById('bDesc');
+  const bBars = document.getElementById('bBars');
+  const bTbody = document.getElementById('bTbody');
+
+  function renderBudget(idx) {
+    const s = SCENARIOS[idx];
+    bTabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+    bTotal.textContent = fa(s.total);
+    bTitle.textContent = s.label + ' — ' + s.subtitle;
+    bDesc.textContent = s.desc;
+
+    let acc = 0;
+    const stops = s.items.map(it => {
+      const a = (acc / s.total) * 360;
+      acc += it.amount;
+      return `${it.color} ${a}deg ${(acc / s.total) * 360}deg`;
+    });
+    bDonut.style.background = `conic-gradient(${stops.join(', ')})`;
+
+    bBars.innerHTML = s.items.map(it => {
+      const pct = ((it.amount / s.total) * 100).toFixed(1).replace(/\.0$/, '');
+      return `
+        <div class="bar-item">
+          <div class="bar-top">
+            <span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${it.color};margin-left:7px"></i>${it.name}</span>
+            <span>${fa(it.amount)} میلیون (${fa(+pct)}٪)</span>
+          </div>
+          <div class="bar-tr"><div class="bar-fl" style="width:${(it.amount / s.total) * 100}%;background:${it.color}"></div></div>
+        </div>
+      `;
+    }).join('');
+
+    bTbody.innerHTML = s.items.map(it => {
+      const pct = ((it.amount / s.total) * 100).toFixed(1).replace(/\.0$/, '');
+      return `
+        <tr>
+          <td>${it.name}</td>
+          <td>${it.type}</td>
+          <td>${it.goal}</td>
+          <td><b>${fa(it.amount)} میلیون تومان</b></td>
+          <td>${fa(+pct)}٪</td>
+          <td>${it.reason}</td>
+        </tr>
+      `;
+    }).join('') + `
+      <tr class="total-row">
+        <td colspan="3">جمع کل سرمایه‌گذاری ماهانه</td>
+        <td>${fa(s.total)} میلیون تومان</td>
+        <td>۱۰۰٪</td>
+        <td>تراز دقیق بودجه ماهانه</td>
+      </tr>
+    `;
+  }
+
+  bTabs.forEach((t, i) => t.addEventListener('click', () => renderBudget(i)));
+  document.querySelectorAll('.hs-card[data-jump]').forEach(card => {
+    card.addEventListener('click', () => renderBudget(+card.dataset.jump));
+  });
+  renderBudget(1);
+</script>
+</body>
+</html>
